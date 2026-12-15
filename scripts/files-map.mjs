@@ -27,8 +27,11 @@ for (const p of list('pages')) out.push(`| \`src/${p}\` | ${PAGES[path.basename(
 out.push('| `src/index.html` | Бет үлгісі: head, мәзір (nav), терезелер, footer | ' + kb('index.html') + ' |', '');
 out.push('## Скрипттер (`src/js/`, `src/build.json`-дағы ретпен біріктіріледі)', '',
   'Үлкен скрипт — қалта (ішіндегі файлдар осы ретпен біріктіріледі), кішісі — бір файл.', '');
-for (const [name, parts] of Object.entries(cfg.bundles)) {
-  const desc = name.endsWith('-config') ? 'Сервер (Cloudflare Worker) мекенжайы' : name.endsWith('-ai-helper') ? 'AI көмекші терезесі' : firstComment(parts.find(p => p !== '@@BALIMG'));
+for (let [name, parts] of Object.entries(cfg.bundles)) {
+  let desc = name.endsWith('-config') ? 'Сервер (Cloudflare Worker) мекенжайы' : name.endsWith('-ai-helper') ? 'AI көмекші терезесі' : firstComment(parts.find(p => !p.startsWith('@@')));
+  const data = parts.filter(p => p.startsWith('@@DATA ')).map(p => p.split(' ')[1]), code = parts.filter(p => !p.startsWith('@@DATA '));
+  if (data.length) desc += ` Деректер: ${data.map(d => `\`src/${d}\` (${kb(d)}, сайтта керек кезде жүктеледі)`).join(', ')}.`;
+  parts = code;
   if (parts.length === 1) { out.push(`### \`src/${parts[0]}\` (${kb(parts[0])})`, '', desc.replace(/\|/g, '/'), ''); continue; }
   out.push(`### \`src/js/${name}/\``, '', '| Файл | Не бар | Көлемі |', '|---|---|---|');
   for (const p of parts) {

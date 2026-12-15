@@ -228,6 +228,7 @@
       "js/16-til-auystyrgysh-qaz-rus-eng.js"
     ],
     "17-teoriyanyn-oryssha-agylshynsha": [
+      "@@DATA i18n/theory.json WOI_TH_DATA",
       "js/17-teoriyanyn-oryssha-agylshynsha.js"
     ]
   }
