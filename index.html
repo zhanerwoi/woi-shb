@@ -440,6 +440,19 @@ footer{border-top-color:color-mix(in srgb,var(--brand) 25%,var(--line))}
     <span class="wsbHd" data-for="t">Аккаунт</span>
     <button class="navbtn" data-for="t" data-sec="tch" data-tv="profile" data-ic="user" data-label="Профиль">Профиль</button>
     <button class="navbtn" data-for="t" data-sec="contact">Байланыс</button>
+    <span class="wsbHd" data-for="a">Негізгі</span>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="adash" data-ic="home" data-label="Шолу">Шолу</button>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="teachers" data-ic="user" data-label="Мұғалімдер">Мұғалімдер</button>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="classes" data-ic="classes" data-label="Сыныптар">Сыныптар</button>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="astudents" data-ic="students" data-label="Оқушылар">Оқушылар</button>
+    <span class="wsbHd" data-for="a">Материалдар</span>
+    <button class="navbtn" data-for="a" data-sec="topics" data-label="Тақырыптар">Тақырыптар</button>
+    <button class="navbtn" data-for="a" data-sec="bank" data-label="Есептер">Есептер</button>
+    <span class="wsbHd" data-for="a">Аналитика</span>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="journal" data-ic="progress" data-label="Есептер журналы">Есептер журналы</button>
+    <span class="wsbHd" data-for="a">Аккаунт</span>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="profile" data-ic="user" data-label="Профиль">Профиль</button>
+    <button class="navbtn" data-for="a" data-sec="contact">Байланыс</button>
     <span class="navspacer"></span>
     <button class="coinpill" id="coinPill" type="button" title="Гардероб: WOI-coin және персонаж" aria-label="Гардероб"><span class="cpAv" id="cpAv"></span><b id="cpN">0</b><svg class="woic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#ffc531" stroke="#b9801a" stroke-width="1.5"/><circle cx="12" cy="12" r="7.8" fill="none" stroke="#e39b1f" stroke-width="1"/><path d="M7.6 8.6 L9.6 15.4 L12 10.8 L14.4 15.4 L16.4 8.6" fill="none" stroke="#8a5a00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <span class="streakpill" id="streakPill">0</span>
@@ -586,7 +599,7 @@ function profOpen(msg){if(TCH&&TCH.session&&typeof msg!=='string'){tchGo('profil
   <details style="margin-top:14px"><summary style="font-size:14px">Жаңа мұғалім аккаунтын ашу</summary><p style="font-size:13px;color:var(--ink-soft);margin:6px 0">Мұғалім кілті бар болса ғана.</p><input id="tcKey" type="password" placeholder="Мұғалім кілті"><input id="tcName" placeholder="Аты-жөні" maxlength="60"><input id="tcLogin" placeholder="Логин (латын әріптері мен сандар)" autocapitalize="off"><input id="tcPw" type="password" placeholder="Құпиясөз (кемінде 6 таңба)" autocomplete="new-password"><div class="lv"><button class="btn ghost" onclick="tchCreate()">Аккаунт ашу</button></div><p id="tcMsg" style="margin-top:8px;font-size:14px"></p></details>`}
 async function profLogin(){const m=document.getElementById('pfMsg'),l=pfLogin.value.trim(),p=pfPw.value;if(!l||!p){m.textContent='Логин мен құпиясөзді енгізіңіз';return}
  m.textContent='Кіріп жатыр...';try{const d=await clsApi('/auth/login',{login:l,password:p});
-  if(d.user.role==='teacher'){tchStart({session:d.session,user:d.user});return}
+  if(d.user.role==='teacher'||d.user.role==='admin'){tchStart({session:d.session,user:d.user});return}
   authSet({session:d.session,user:d.user});profAfter()}catch(e){m.textContent=clsMsg(e)}}
 async function profChangePw(){const m=document.getElementById('pfMsg');m.textContent='Сақталып жатыр...';try{await clsApi('/me/password',{session:AUTH.session,old:pfOld.value,password:pfNew.value});pfOld.value=pfNew.value='';m.textContent='Құпиясөз өзгертілді'}catch(e){m.textContent=clsMsg(e)}}
 function profLogout(){authSet(null);profAfter();profOpen()}
@@ -608,11 +621,11 @@ async function clsSend(){if(!PROFILE||!AUTH)return;const ev=clsQ().slice(0,50);t
    Оқушыда (және қонақта) мұғалімге қатысты батырма жоқ. */
 let TCH=null,TCH_VIEW='dash';
 const TCH_TITLE={dash:'Басқару тақтасы',classes:'Сыныптарым',students:'Оқушыларым',journal:'Есептер журналы',profile:'Профиль'};
-function roleApply(){const t=!!(TCH&&TCH.session);document.body.classList.toggle('role-teacher',t);document.body.classList.toggle('role-student',!t)}
-function tchStart(a){authSet({session:a.session,user:a.user});TCH={session:a.session,user:a.user};profRender();tchGo('dash')}
+function roleApply(){const t=!!(TCH&&TCH.session),a=t&&TCH.user&&TCH.user.role==='admin';document.body.classList.toggle('role-teacher',t);document.body.classList.toggle('role-admin',!!a);document.body.classList.toggle('role-student',!t)}
+function tchStart(a){authSet({session:a.session,user:a.user});TCH={session:a.session,user:a.user};profRender();roleApply();tchGo(TCH.user&&TCH.user.role==='admin'?'adash':'dash')}
 function tchClose(){}
 function tchOpen(v){if(!TCH||!TCH.session){profOpen();return}tchGo(v||'dash')}
-function tchGo(v){if(!TCH||!TCH.session){profOpen();return}if(v)TCH_VIEW=v;showSection('tch');if(TCH_VIEW==='profile'){tchProfile();return}if(TCH.classes&&(TCH.data||TCH_VIEW==='classes'))tchShow();else tchLoad()}
+function tchGo(v){if(!TCH||!TCH.session){profOpen();return}if(v)TCH_VIEW=v;showSection('tch');if(TCH_VIEW==='profile'){tchProfile();return}if(typeof ADM_VIEWS!=='undefined'&&ADM_VIEWS.includes(TCH_VIEW)){admShow();return}if(TCH.classes&&(TCH.data||TCH_VIEW==='classes'))tchShow();else tchLoad()}
 async function tchApi(path,extra){try{return await clsApi(path,Object.assign({session:TCH.session},extra||{}))}catch(e){if(e&&e.code==='bad_session'){TCH=null;authSet(null);profRender();profOpen(clsMsg(e))}throw e}}
 function tchLogin(){tchLogout()}
 function tchProfile(){const u=TCH.user||{};document.getElementById('tchBody').innerHTML=`<h3>${esc(u.name||'')}</h3><p class="def">Мұғалім · логин: <b>${esc(u.login||'')}</b></p>
@@ -652,9 +665,9 @@ function tchShow(){const V=TCH_VIEW;if(V==='profile'){tchProfile();return}if(V==
   <div class="lv" style="margin-top:12px"><button class="btn primary" onclick="tchLoad(TCH.cur)">Жаңарту</button><button class="btn ghost" onclick="tchGo('students')">Оқушыларым</button><button class="btn ghost" onclick="tchGo('journal')">Есептер журналы</button></div>`+msg}
  document.getElementById('tchBody').innerHTML=h}
 async function tchJournal(){if(!TCH||TCH_VIEW!=='journal')return;const code=TCH.cur;if(TCH.jl&&TCH.jl.code===code)return;TCH.jl={code,rows:[],err:'',busy:true};try{const r=await tchApi('/teacher/attempts',{code,limit:100});TCH.jl.rows=r.attempts||[]}catch(e){TCH.jl.err=clsMsg(e)}TCH.jl.busy=false;if(TCH&&TCH_VIEW==='journal')tchShow()}
-function tchClasses(){const C=TCH.classes||[];document.getElementById('tchBody').innerHTML=
- (C.length?'<div class="tcCls">'+C.map(c=>`<div class="tcClsC${c.code===TCH.cur?' on':''}"><b>${esc(c.name)}</b><span>${c.students} оқушы</span><div class="lv"><button class="btn primary" onclick="tchLoad('${esc(c.code)}').then(()=>tchGo('students'))">Ашу</button><button class="btn ghost" onclick="TCH.cur='${esc(c.code)}';tchDelClass()">Өшіру</button></div></div>`).join('')+'</div>':'<p>Әзірге сынып жоқ.</p>')+
- '<div class="lv" style="margin-top:14px"><button class="btn primary" onclick="tchNewClass()">+ Жаңа сынып</button></div><p id="tcMsg" style="margin-top:8px;font-size:14px"></p>'}
+function tchClasses(){if(typeof isAdm==='function'&&isAdm()&&!ADM.staff){admStaff().then(tchClasses,()=>{ADM.staff=[];tchClasses()});return}const C=TCH.classes||[],A=typeof isAdm==='function'&&isAdm();document.getElementById('tchBody').innerHTML=
+ (C.length?'<div class="tcCls">'+C.map(c=>`<div class="tcClsC${c.code===TCH.cur?' on':''}"><b>${esc(c.name)}</b><span>${c.students} оқушы${A&&c.teacher_name?' · '+esc(c.teacher_name):''}</span>${A?admAssignSel(c):''}<div class="lv"><button class="btn primary" onclick="tchLoad('${esc(c.code)}').then(()=>tchGo('students'))">Ашу</button><button class="btn ghost" onclick="TCH.cur='${esc(c.code)}';tchDelClass()">Өшіру</button></div></div>`).join('')+'</div>':'<p>Әзірге сынып жоқ.</p>')+
+ '<div class="lv" style="margin-top:14px"><button class="btn primary" onclick="tchNewClass()">+ Жаңа сынып</button></div><p id="tcMsg" style="margin-top:8px;font-size:14px"></p><p id="adMsg" style="font-size:14px"></p>'}
 const TCH_ROW_ERR={bad_input:'логин не аты қате',bad_password:'құпиясөз кемінде 6 таңба',login_taken:'логин бос емес',class_full:'сынып толы'};
 function tchGenPw(){const A='abcdefghjkmnpqrstuvwxyz23456789',b=crypto.getRandomValues(new Uint8Array(7));return [...b].map(x=>A[x%A.length]).join('')}
 function tchLastHtml(){const L=TCH&&TCH.last;if(!L)return '';
@@ -684,9 +697,65 @@ function tchDl(rows,name){const q=v=>{let t=String(v==null?'':v);if(/^[=+\-@\t\r
 function tchCsv(){const S=TCH.data.students||[];tchDl([['Аты-жөні','Логин','Жаттығу','Дұрыс','Дұрыс %','Банк (шешілген)','Банк (әрекет)','Соңғы белсенділік']].concat(S.map(s=>[s.name,s.login,s.solved,s.correct,s.solved?Math.round(100*s.correct/s.solved):'',s.bank_ok||0,s.bank_n||0,s.last_active?tchDt(s.last_active):''])),'woi_'+TCH.data.name+'.csv')}
 async function tchCsvLog(){const m=document.getElementById('tcMsg');m.textContent='Журнал жүктелуде...';try{const r=await tchApi('/teacher/attempts',{code:TCH.cur,limit:5000});tchDl([['Оқушы','Уақыты','Түрі','Тақырып','Есеп ID','Есеп','Деңгей','Нәтиже']].concat(r.attempts.map(a=>[a.name,tchDt(a.ts),a.kind==='b'?'Банк':'Жаттығу',a.title,a.ref,a.q,a.lv,a.ok?'дұрыс':'қате'])),'woi_'+TCH.data.name+'_journal.csv');m.textContent=r.attempts.length+' жазба жүктелді'+(r.attempts.length>=5000?' (соңғы 5000)':'')}catch(e){m.textContent=clsMsg(e)}}
 /* бұрын кірген мұғалім бетті қайта ашса — бірден өз кабинетіне түседі */
-if(AUTH&&AUTH.session&&AUTH.user&&AUTH.user.role==='teacher')TCH={session:AUTH.session,user:AUTH.user};
-window.addEventListener('DOMContentLoaded',()=>{roleApply();if(TCH)setTimeout(()=>tchGo('dash'),0);else if(clsEP())clsPush()});
+if(AUTH&&AUTH.session&&AUTH.user&&(AUTH.user.role==='teacher'||AUTH.user.role==='admin'))TCH={session:AUTH.session,user:AUTH.user};
+window.addEventListener('DOMContentLoaded',()=>{roleApply();if(TCH)setTimeout(()=>tchGo(TCH.user.role==='admin'?'adash':'dash'),0);else if(clsEP())clsPush()});
 function fbSend(m){const t='WOI сайты — пікір/сұрақ\n'+(PROFILE?`Оқушы: ${PROFILE.name}${PROFILE.grade?', '+PROFILE.grade+'-сынып':''}\n`:'')+'\n'+fbText.value;if(m==='mail')location.href='mailto:zhanerwoi@gmail.com?subject='+encodeURIComponent('WOI — сұрақ/пікір')+'&body='+encodeURIComponent(t);else window.open('https://wa.me/77077158770?text='+encodeURIComponent(t),'_blank')}
+/* ---------- ӘКІМШІ ПАНЕЛІ ----------
+   Әкімші — мұғалім кабинетінің кеңейтілген нұсқасы: сол TCH сессиясы, бірақ мәзірі бөлек (data-for="a").
+   Көрініс атаулары: adash (шолу), teachers (мұғалімдер), classes (барлық сынып), astudents (оқушылар),
+   journal мен profile мұғалімдікімен ортақ. Серверде /admin/* маршруттары керек (Worker v8). */
+const isAdm=()=>!!(TCH&&TCH.user&&TCH.user.role==='admin');
+Object.assign(TCH_TITLE,{adash:'Шолу',teachers:'Мұғалімдер',astudents:'Оқушылар'});
+const ADM_VIEWS=['adash','teachers','astudents'];
+let ADM={};
+function admBody(h){document.getElementById('tchBody').innerHTML=h}
+function admMsg(t){const m=document.getElementById('adMsg');if(m)m.textContent=t||''}
+function admErr(e){admMsg(clsMsg(e))}
+async function admStaff(force){if(!force&&ADM.staff)return ADM.staff;const r=await tchApi('/admin/users');ADM.staff=r.users||[];return ADM.staff}
+
+/* --- Шолу --- */
+async function admDash(){admBody('<p>Жүктелуде...</p>');let d;try{d=await tchApi('/admin/overview')}catch(e){admBody(`<p style="color:#d64545">${esc(clsMsg(e))}</p>`);return}
+  const acc=d.attempts7?Math.round(100*d.correct7/d.attempts7)+'%':'—',days=d.days||[],mx=Math.max(1,...days.map(x=>x.users||0));
+  admBody(`<div class="tcSum">
+   <div><b>${d.students||0}</b><span>оқушы</span></div><div><b>${d.teachers||0}</b><span>мұғалім</span></div>
+   <div><b>${d.classes||0}</b><span>сынып</span></div><div><b>${d.active7||0}</b><span>апта ішінде белсенді</span></div></div>
+   <div class="adCard"><h4>Соңғы 7 күн</h4><p>${d.attempts7||0} есеп шешілді, дұрыс жауап: <b>${acc}</b></p></div>
+   <div class="adCard"><h4>Күн сайынғы белсенді оқушылар (14 күн)</h4>${days.length?'<div class="adBars">'+days.map(x=>`<div title="${esc(x.day)}: ${x.users}"><i style="height:${Math.round(100*(x.users||0)/mx)}%"></i><span>${esc(String(x.day).slice(-2))}</span></div>`).join('')+'</div>':'<p>Әзірге дерек жоқ.</p>'}</div>
+   ${(d.top||[]).length?'<div class="adCard"><h4>Ең белсенді сыныптар</h4><div class="tcWrap"><table><tr><th>Сынып</th><th>Мұғалім</th><th>Есеп (7 күн)</th></tr>'+d.top.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.teacher_name||'—')}</td><td>${c.n}</td></tr>`).join('')+'</table></div></div>':''}
+   <div class="lv" style="margin-top:12px"><button class="btn primary" onclick="tchGo('teachers')">Мұғалімдер</button><button class="btn ghost" onclick="tchGo('classes')">Сыныптар</button><button class="btn ghost" onclick="tchGo('astudents')">Оқушылар</button></div>`)}
+
+/* --- Мұғалімдер мен әкімшілер --- */
+async function admTeachers(){admBody('<p>Жүктелуде...</p>');let U;try{U=await admStaff(true)}catch(e){admBody(`<p style="color:#d64545">${esc(clsMsg(e))}</p>`);return}
+  const me=TCH.user.id;
+  admBody(`<details class="adAdd"><summary>+ Мұғалім қосу</summary><div class="adForm">
+     <input id="adName" placeholder="Аты-жөні" maxlength="60"><input id="adLogin" placeholder="Логин (латын әріптері)" maxlength="40" autocapitalize="off">
+     <input id="adPw" placeholder="Құпиясөз" maxlength="60" value="${tchGenPw()}"><select id="adRole"><option value="teacher">Мұғалім</option><option value="admin">Әкімші</option></select>
+     <button class="btn primary" onclick="admCreate()">Қосу</button></div></details>
+   ${U.length?'<div class="tcWrap"><table><tr><th>Аты-жөні</th><th>Логин</th><th>Рөлі</th><th>Сынып</th><th>Оқушы</th><th>Соңғы кіруі</th><th></th></tr>'+U.map(u=>`<tr${u.disabled?' class="adOff"':''}><td>${esc(u.name)}</td><td>${esc(u.login)}</td><td>${u.role==='admin'?'Әкімші':'Мұғалім'}${u.disabled?' · бұғатталған':''}</td><td>${u.classes||0}</td><td>${u.students||0}</td><td>${tchAgo(u.last_login)}</td>
+     <td style="white-space:nowrap">${u.id===me?'<span style="color:var(--ink-soft)">сіз</span>':`<button class="btn ghost sm" onclick="admReset('${esc(u.id)}')">Құпиясөз</button><button class="btn ghost sm" onclick="admToggle('${esc(u.id)}',${u.disabled?0:1})">${u.disabled?'Ашу':'Бұғаттау'}</button><button class="btn ghost sm" onclick="admDelete('${esc(u.id)}')">Өшіру</button>`}</td></tr>`).join('')+'</table></div>':'<p>Әзірге мұғалім жоқ.</p>'}
+   <p id="adMsg" style="margin-top:8px;font-size:14px"></p>`)}
+async function admCreate(){const b={name:adName.value.trim(),login:adLogin.value.trim().toLowerCase(),password:adPw.value,role:adRole.value};
+  try{const r=await tchApi('/admin/user/create',b);await admTeachers();admMsg(`${r.name} қосылды. Логин: ${r.login}, құпиясөз: ${b.password}`)}catch(e){admErr(e)}}
+async function admReset(id){const pw=tchGenPw();if(!confirm('Жаңа құпиясөз: '+pw+'\nОрнату керек пе?'))return;try{await tchApi('/admin/user/reset',{uid:id,password:pw});admMsg('Жаңа құпиясөз: '+pw)}catch(e){admErr(e)}}
+async function admToggle(id,dis){try{await tchApi('/admin/user/update',{uid:id,disabled:!!dis});await admTeachers();admMsg(dis?'Аккаунт бұғатталды':'Аккаунт қайта ашылды')}catch(e){admErr(e)}}
+async function admDelete(id){const U=ADM.staff||[],u=U.find(x=>x.id===id);if(!u)return;let transfer='';
+  if(u.classes){const o=U.filter(x=>x.id!==id&&!x.disabled);if(!o.length){admMsg('Алдымен сыныптарын беретін басқа мұғалім қосыңыз');return}
+    const pick=prompt(u.name+' мұғалімінің '+u.classes+' сыныбы кімге берілсін? Нөмірін жазыңыз:\n'+o.map((x,i)=>(i+1)+'. '+x.name).join('\n'));const k=parseInt(pick,10);if(!(k>=1&&k<=o.length))return;transfer=o[k-1].id}
+  if(!confirm(u.name+' аккаунты өшірілсін бе? Бұл әрекетті қайтару мүмкін емес.'))return;
+  try{await tchApi('/admin/user/delete',{uid:id,transfer});TCH.classes=null;await admTeachers();admMsg('Аккаунт өшірілді')}catch(e){admErr(e)}}
+
+/* --- Сыныпты басқа мұғалімге беру (Сыныптар бетінде) --- */
+async function admAssign(code,sel){try{await tchApi('/admin/class/assign',{code,teacher_id:sel.value});TCH.classes=null;await tchLoad(TCH.cur);tchGo('classes');admMsg('Сынып берілді')}catch(e){admErr(e)}}
+function admAssignSel(c){const U=(ADM.staff||[]).filter(x=>!x.disabled||x.id===c.teacher_id);if(!U.length)return '';
+  return `<select class="adSel" onchange="admAssign('${esc(c.code)}',this)">`+U.map(u=>`<option value="${esc(u.id)}"${u.id===c.teacher_id?' selected':''}>${esc(u.name)}</option>`).join('')+'</select>'}
+
+/* --- Барлық оқушыны іздеу --- */
+async function admStudents(q){if(q==null)admBody(`<div class="adForm"><input id="adQ" placeholder="Аты немесе логині бойынша іздеу" oninput="clearTimeout(ADM.t);ADM.t=setTimeout(()=>admStudents(this.value),300)"></div><div id="adList"><p>Жүктелуде...</p></div><p id="adMsg"></p>`);
+  const L=document.getElementById('adList');let r;try{r=await tchApi('/admin/students',{q:q||''})}catch(e){L.innerHTML=`<p style="color:#d64545">${esc(clsMsg(e))}</p>`;return}
+  const S=r.students||[];L.innerHTML=S.length?'<div class="tcWrap"><table><tr><th>Оқушы</th><th>Логин</th><th>Сынып</th><th>Мұғалім</th><th>Шешкені</th><th>Дұрыс</th><th>Соңғы белсенділігі</th></tr>'+S.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.login)}</td><td>${s.class_code?`<a href="#" onclick="tchLoad('${esc(s.class_code)}').then(()=>tchGo('students'));return false">${esc(s.class_name||s.class_code)}</a>`:'—'}</td><td>${esc(s.teacher_name||'—')}</td><td>${s.solved||0}</td><td>${s.solved?Math.round(100*(s.correct||0)/s.solved)+'%':'—'}</td><td>${tchAgo(s.last_active)}</td></tr>`).join('')+'</table></div>'+(S.length>=200?'<p style="font-size:13px;color:var(--ink-soft)">Алғашқы 200 нәтиже көрсетілді, іздеуді нақтылаңыз.</p>':''):'<p>Оқушы табылмады.</p>'}
+
+function admShow(){const V=TCH_VIEW;if(V==='adash')return admDash();if(V==='teachers')return admTeachers();if(V==='astudents')return admStudents()}
+
 /* ---------- THEME ---------- */
 const palBtn=document.getElementById('palBtn'),rootEl=document.documentElement;
 const PALS=[['violet','Күлгін + алтын',295,88],['emerald','Изумруд + алтын',165,90],['ocean','Мұхит + көгілдір',240,215],['rose','Раушан + қызыл алтын',350,60],['graphite','Графит + апельсин',270,55]];
@@ -7052,7 +7121,7 @@ body.wsh .ljPill button:hover{transform:translateY(-3px);border-color:var(--gold
 body.wsh .ljPill b{color:var(--gold-deep);letter-spacing:.09em}
 
 /* ---------- рөлдер: оқушы (қонақ) пен мұғалімнің жеке мәзірі ---------- */
-body:not(.role-teacher) [data-for="t"],body.role-teacher [data-for="s"]{display:none!important}
+body:not(.role-teacher) [data-for="t"],body.role-teacher [data-for="s"],body:not(.role-admin) [data-for="a"],body.role-admin [data-for="t"]{display:none!important}
 body.role-teacher #coinPill,body.role-teacher #streakPill{display:none!important}
 body.wsh nav .wsbHd{display:block;margin:12px 10px 4px}
 body.wsh nav .wsbHead+.wsbHd,body.wsh nav .wsbHead+.wsbHd+.wsbHd{margin-top:2px}
@@ -7064,6 +7133,20 @@ body.wsh nav .wsbHead+.wsbHd,body.wsh nav .wsbHead+.wsbHd+.wsbHd{margin-top:2px}
 #tchBody .tcClsC:hover{border-color:var(--gold-deep);box-shadow:0 6px 18px -10px rgba(0,0,0,.25)}
 #tchBody .tcClsC.on{border-color:var(--gold-deep)}
 #tchBody .tcClsC b{font-size:18px;color:var(--head)}#tchBody .tcClsC span{font-size:13px;color:var(--ink-soft)}
+
+/* ---------- әкімші панелі ---------- */
+#tchBody .adCard{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#tchBody .adCard h4{margin:0 0 8px;font-size:15px;color:var(--head)}
+#tchBody .adBars{display:flex;align-items:flex-end;gap:6px;height:120px}
+#tchBody .adBars>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+#tchBody .adBars i{display:block;width:100%;min-height:2px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--gold),var(--gold-deep))}
+#tchBody .adBars span{font-size:11px;color:var(--ink-soft)}
+#tchBody .adForm{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#tchBody .adForm input,#tchBody .adForm select{flex:1 1 180px;min-width:0}
+#tchBody .adAdd{margin-bottom:12px}#tchBody .adAdd summary{cursor:pointer;font-weight:700;color:var(--head)}
+#tchBody tr.adOff td{opacity:.55}
+#tchBody .btn.sm{padding:4px 10px;font-size:13px;margin-right:4px}
+#tchBody .adSel{margin-top:4px;font-size:13px;padding:4px 6px}
 </style>
 <script>/* ===== AI-Mentra стиліндегі қабық =====
    Бар мәзір (<nav>) сол жақ панельге айналады, ал монета, кіру, тіл, палитра
@@ -7087,7 +7170,8 @@ const ICONS={
 const LABELS={home:'Басты бет',topics:'Оқу',bank:'Жаттығу',progress:'Аналитика',wardrobe:'Гардероб',contact:'Байланыс',me:'Профиль'};
 const EYEBROW={home:'WOI · Геометрия',topics:'Теория',bank:'Практика',trainer:'Практика',progress:'Прогресс',wardrobe:'Сыйлықтар',contact:'Кері байланыс',me:'Аккаунт',tch:'Мұғалім кабинеті'};
 const isT=()=>document.body.classList.contains('role-teacher');
-const goHome=()=>isT()&&window.tchGo?tchGo('dash'):window.showSection&&showSection('home');
+const isA=()=>document.body.classList.contains('role-admin');
+const goHome=()=>isT()&&window.tchGo?tchGo(isA()?'adash':'dash'):window.showSection&&showSection('home');
 
 /* 1. Жоғарғы жолақ: мобильді логотип + атауы + құралдар */
 const top=document.createElement('header');top.className='wtop';
@@ -7126,9 +7210,9 @@ tog.onclick=()=>setRail(!body.classList.contains('wrail'));setRail(ls.get('woi_r
 
 /* 4. Бөлім ауысқанда: жоғарғы жолақтағы атау жаңарады, телефонда мәзір жабылады */
 const eyEl=top.querySelector('.wtopEy'),hEl=top.querySelector('.wtopH');
-function sync(id){id=id||(document.querySelector('section.active')||{}).id||'home';const key=id==='trainer'?'bank':id,t=isT()?'t':'s',tv=typeof TCH_VIEW!=='undefined'?TCH_VIEW:'dash';let lab='';
+function sync(id){id=id||(document.querySelector('section.active')||{}).id||'home';const key=id==='trainer'?'bank':id,t=isA()?'a':isT()?'t':'s';let tv=typeof TCH_VIEW!=='undefined'?TCH_VIEW:'dash';if(t==='a'&&(tv==='students'||tv==='dash'))tv='classes';let lab='';
   row.querySelectorAll('.navbtn').forEach(b=>{const on=b.dataset.for===t&&b.dataset.sec===key&&(!b.dataset.tv||b.dataset.tv===tv);b.classList.toggle('active',on);if(on)lab=b.title});
-  eyEl.textContent=EYEBROW[id]||'WOI';hEl.textContent=id==='trainer'?'Тренажер':(lab||LABELS[key]||'');setOpen(false);window.scrollTo(0,0)}
+  eyEl.textContent=id==='tch'&&t==='a'?'Әкімші панелі':EYEBROW[id]||'WOI';hEl.textContent=id==='trainer'?'Тренажер':(lab||LABELS[key]||'');setOpen(false);window.scrollTo(0,0)}
 window.woiSync=sync;
 const _ss=window.showSection;if(typeof _ss==='function'){window.showSection=function(id){const r=_ss.apply(this,arguments);try{sync(id)}catch(e){}return r}}
 row.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>b.dataset.tv?tchGo(b.dataset.tv):b.dataset.sec==='me'?profOpen():window.showSection(b.dataset.sec));

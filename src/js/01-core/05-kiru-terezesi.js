@@ -15,7 +15,7 @@ function profOpen(msg){if(TCH&&TCH.session&&typeof msg!=='string'){tchGo('profil
   <details style="margin-top:14px"><summary style="font-size:14px">Жаңа мұғалім аккаунтын ашу</summary><p style="font-size:13px;color:var(--ink-soft);margin:6px 0">Мұғалім кілті бар болса ғана.</p><input id="tcKey" type="password" placeholder="Мұғалім кілті"><input id="tcName" placeholder="Аты-жөні" maxlength="60"><input id="tcLogin" placeholder="Логин (латын әріптері мен сандар)" autocapitalize="off"><input id="tcPw" type="password" placeholder="Құпиясөз (кемінде 6 таңба)" autocomplete="new-password"><div class="lv"><button class="btn ghost" onclick="tchCreate()">Аккаунт ашу</button></div><p id="tcMsg" style="margin-top:8px;font-size:14px"></p></details>`}
 async function profLogin(){const m=document.getElementById('pfMsg'),l=pfLogin.value.trim(),p=pfPw.value;if(!l||!p){m.textContent='Логин мен құпиясөзді енгізіңіз';return}
  m.textContent='Кіріп жатыр...';try{const d=await clsApi('/auth/login',{login:l,password:p});
-  if(d.user.role==='teacher'){tchStart({session:d.session,user:d.user});return}
+  if(d.user.role==='teacher'||d.user.role==='admin'){tchStart({session:d.session,user:d.user});return}
   authSet({session:d.session,user:d.user});profAfter()}catch(e){m.textContent=clsMsg(e)}}
 async function profChangePw(){const m=document.getElementById('pfMsg');m.textContent='Сақталып жатыр...';try{await clsApi('/me/password',{session:AUTH.session,old:pfOld.value,password:pfNew.value});pfOld.value=pfNew.value='';m.textContent='Құпиясөз өзгертілді'}catch(e){m.textContent=clsMsg(e)}}
 function profLogout(){authSet(null);profAfter();profOpen()}

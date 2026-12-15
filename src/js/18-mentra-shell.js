@@ -20,7 +20,8 @@ const ICONS={
 const LABELS={home:'Басты бет',topics:'Оқу',bank:'Жаттығу',progress:'Аналитика',wardrobe:'Гардероб',contact:'Байланыс',me:'Профиль'};
 const EYEBROW={home:'WOI · Геометрия',topics:'Теория',bank:'Практика',trainer:'Практика',progress:'Прогресс',wardrobe:'Сыйлықтар',contact:'Кері байланыс',me:'Аккаунт',tch:'Мұғалім кабинеті'};
 const isT=()=>document.body.classList.contains('role-teacher');
-const goHome=()=>isT()&&window.tchGo?tchGo('dash'):window.showSection&&showSection('home');
+const isA=()=>document.body.classList.contains('role-admin');
+const goHome=()=>isT()&&window.tchGo?tchGo(isA()?'adash':'dash'):window.showSection&&showSection('home');
 
 /* 1. Жоғарғы жолақ: мобильді логотип + атауы + құралдар */
 const top=document.createElement('header');top.className='wtop';
@@ -59,9 +60,9 @@ tog.onclick=()=>setRail(!body.classList.contains('wrail'));setRail(ls.get('woi_r
 
 /* 4. Бөлім ауысқанда: жоғарғы жолақтағы атау жаңарады, телефонда мәзір жабылады */
 const eyEl=top.querySelector('.wtopEy'),hEl=top.querySelector('.wtopH');
-function sync(id){id=id||(document.querySelector('section.active')||{}).id||'home';const key=id==='trainer'?'bank':id,t=isT()?'t':'s',tv=typeof TCH_VIEW!=='undefined'?TCH_VIEW:'dash';let lab='';
+function sync(id){id=id||(document.querySelector('section.active')||{}).id||'home';const key=id==='trainer'?'bank':id,t=isA()?'a':isT()?'t':'s';let tv=typeof TCH_VIEW!=='undefined'?TCH_VIEW:'dash';if(t==='a'&&(tv==='students'||tv==='dash'))tv='classes';let lab='';
   row.querySelectorAll('.navbtn').forEach(b=>{const on=b.dataset.for===t&&b.dataset.sec===key&&(!b.dataset.tv||b.dataset.tv===tv);b.classList.toggle('active',on);if(on)lab=b.title});
-  eyEl.textContent=EYEBROW[id]||'WOI';hEl.textContent=id==='trainer'?'Тренажер':(lab||LABELS[key]||'');setOpen(false);window.scrollTo(0,0)}
+  eyEl.textContent=id==='tch'&&t==='a'?'Әкімші панелі':EYEBROW[id]||'WOI';hEl.textContent=id==='trainer'?'Тренажер':(lab||LABELS[key]||'');setOpen(false);window.scrollTo(0,0)}
 window.woiSync=sync;
 const _ss=window.showSection;if(typeof _ss==='function'){window.showSection=function(id){const r=_ss.apply(this,arguments);try{sync(id)}catch(e){}return r}}
 row.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>b.dataset.tv?tchGo(b.dataset.tv):b.dataset.sec==='me'?profOpen():window.showSection(b.dataset.sec));
