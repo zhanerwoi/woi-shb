@@ -339,6 +339,25 @@ footer{border-top-color:color-mix(in srgb,var(--brand) 25%,var(--line))}
 .wbox button:hover{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--panel))}
 .wbox :is(button.on,button[aria-pressed=true]){background:var(--brand);color:var(--on-brand,#fff);border-color:var(--brand)}
 @media (prefers-reduced-motion:reduce){:is(.tcard,.wbox) svg [data-h]{transition:none}}
+
+/* ---------- телефон: есеп, сызу тақтасы, интерактивтер ---------- */
+.bkKeys{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.bkKey{min-width:42px;font-weight:700;font-size:16px;padding:6px 12px}
+.bkQ,.qtext,#tpPane{overflow-wrap:break-word}
+#tpPane :is(img,svg){max-width:100%}
+#tpPane table{display:block;max-width:100%;overflow-x:auto}
+.bkTask>*,.tcard,.wbox{min-width:0}
+@media(max-width:600px){
+  .bkTask{padding:14px;gap:16px}
+  .bkQ{font-size:16px}
+  .bkIn{max-width:none}
+  .bdBar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:6px}
+  .bdBar .bkChip{flex:0 0 auto;padding:7px 10px}
+  .bdMsg{height:auto;min-height:36px;font-size:12.5px}
+  .wbox label{flex-wrap:wrap;gap:6px}
+  .wbox input[type=range]{flex:1 1 100%;width:100%;height:28px}
+  .tcard .live{font-size:13px}
+  #tpTabs .btn{padding:8px 13px;font-size:14px}
+}
 </style>
 <style id="wardrobeCss">
 /* ===== Гардероб ===== */
@@ -2197,12 +2216,13 @@ el.innerHTML=`<h2 style="font-size:28px">Есептер қоры</h2><div style=
 <div class="bkGrid">${L.map(x=>`<button class="bkNum ${g(x.id).s||''}" data-id="${x.id}" aria-label="Есеп ${x.gn}, ${ld[x.lv]}, ${stx(x)}"><b>${x.gn}</b><span class="bkIc">${ico(x)}</span><span class="bkLv">${'●'.repeat(x.lv)}</span></button>`).join('')||'<p>Бұл сүзгіге сай есеп жоқ.</p>'}</div>`;
 el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ft=b.dataset.t;render()});el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ff=b.dataset.f;render()});el.querySelectorAll('.bkNum').forEach(b=>b.onclick=()=>{cur=b.dataset.id;sel=null;render()})}
 function renderTask(el){const x=T.find(z=>z.id===cur),L=list(),i=L.findIndex(z=>z.id===cur),s=g(cur);
-const ans=x.type==='choice'?`<div class="bkOpts">${x.o.map((o,k)=>`<button class="bkOpt${sel===k?' on':''}" data-k="${k}">${esc(o)}</button>`).join('')}</div>`:(Array.isArray(x.a)?x.a.map((_,k)=>`<label for="bkIn${k}" style="font-weight:600">${x.al[k]}:</label><input id="bkIn${k}" class="bkIn bkInM" inputmode="decimal" autocomplete="off" placeholder="санды жаз">`).join(''):`<label for="bkIn" style="font-weight:600">Жауабың${x.unit?' ('+x.unit+')':''}:</label><input id="bkIn" class="bkIn" inputmode="decimal" autocomplete="off" placeholder="${x.pi||x.sq?'мысалы: 4π немесе 6√3':'санды жаз'}">`);
+const ans=x.type==='choice'?`<div class="bkOpts">${x.o.map((o,k)=>`<button class="bkOpt${sel===k?' on':''}" data-k="${k}">${esc(o)}</button>`).join('')}</div>`:(Array.isArray(x.a)?x.a.map((_,k)=>`<label for="bkIn${k}" style="font-weight:600">${x.al[k]}:</label><input id="bkIn${k}" class="bkIn bkInM" inputmode="${x.ad?'text':'decimal'}" autocomplete="off" placeholder="санды жаз">`).join(''):`<label for="bkIn" style="font-weight:600">Жауабың${x.unit?' ('+x.unit+')':''}:</label><input id="bkIn" class="bkIn" inputmode="${x.ad?'text':'decimal'}" autocomplete="off" placeholder="${x.pi||x.sq?'мысалы: 4π немесе 6√3':'санды жаз'}">`);
 el.innerHTML=`<button class="btn ghost" id="bkBack">← Есептер тізімі</button>
 <div class="bkHead"><span class="bkCode">Есеп №${x.gn}</span><span class="bkBadge">${ld[x.lv]}</span>${x.src?'<span class="bkBadge">'+esc(x.src)+'</span>':''}<span class="bkBadge">${stx(x)}</span></div>
-<div class="bkTask"><div><p class="bkQ">${esc(x.q)}</p>${ans}<div class="bkBtns"><button class="btn primary" id="bkChk">Жауапты тексеру</button><button class="btn ghost" id="bkHint">Көмек алу</button><button class="btn ghost" id="bkSol">Шешу жолын көрсету</button><button class="btn ghost" id="bkTh">Теорияны қайталау</button><button class="btn ghost" id="bkFav" aria-pressed="${!!s.f}">${s.f?'★ Таңдаулыдан алу':'☆ Таңдаулыларға қосу'}</button></div><div id="bkFb" role="status" aria-live="polite" class="bkFb"></div></div><div class="bkFig" id="bkFig">${x.img||x.d?`<div id="bkOrig">${x.img?'<img class="bkImg" alt="Түпнұсқа сызба" loading="lazy" src="'+balImg(x.img)+'">':svg(x.d)}</div>`:'<p class="bdFree">Бұл есептің дайын сызбасы жоқ: шартты оқып, сызбаны өзің сал.</p>'}</div></div>
+<div class="bkTask"><div><p class="bkQ">${esc(x.q)}</p>${ans}${x.type!=='choice'&&x.ad?'<div class="bkKeys" aria-label="Белгілер">'+['√','π','/','(',')'].map(k=>`<button type="button" class="bkChip bkKey" data-k="${k}">${k}</button>`).join('')+'</div>':''}<div class="bkBtns"><button class="btn primary" id="bkChk">Жауапты тексеру</button><button class="btn ghost" id="bkHint">Көмек алу</button><button class="btn ghost" id="bkSol">Шешу жолын көрсету</button><button class="btn ghost" id="bkTh">Теорияны қайталау</button><button class="btn ghost" id="bkFav" aria-pressed="${!!s.f}">${s.f?'★ Таңдаулыдан алу':'☆ Таңдаулыларға қосу'}</button></div><div id="bkFb" role="status" aria-live="polite" class="bkFb"></div></div><div class="bkFig" id="bkFig">${x.img||x.d?`<div id="bkOrig">${x.img?'<img class="bkImg" alt="Түпнұсқа сызба" loading="lazy" src="'+balImg(x.img)+'">':svg(x.d)}</div>`:'<p class="bdFree">Бұл есептің дайын сызбасы жоқ: шартты оқып, сызбаны өзің сал.</p>'}</div></div>
 <div class="bkNav"><button class="btn ghost" id="bkPrev"${i<=0?' disabled':''}>← Алдыңғы</button><span>${i+1} / ${L.length}</span><button class="btn ghost" id="bkNext"${i>=L.length-1?' disabled':''}>Келесі →</button></div>`;
 try{window.woiFig&&woiFig(document.getElementById('bkFig'),x.id)}catch(e){}
+{let lastIn=el.querySelector('.bkIn');el.querySelectorAll('.bkIn').forEach(q=>q.addEventListener('focus',()=>{lastIn=q}));el.querySelectorAll('.bkKey').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));el.querySelectorAll('.bkKey').forEach(b=>b.onclick=()=>{const q=lastIn;if(!q)return;const a0=q.selectionStart??q.value.length,a1=q.selectionEnd??a0;q.value=q.value.slice(0,a0)+b.dataset.k+q.value.slice(a1);q.focus();try{q.setSelectionRange(a0+1,a0+1)}catch(e){}})}
 const fb=document.getElementById('bkFb'),go=d=>{cur=L[i+d].id;sel=null;render()};
 bkBack.onclick=()=>{cur=null;render()};bkPrev.onclick=()=>go(-1);bkNext.onclick=()=>go(1);
 el.querySelectorAll('.bkOpt').forEach(b=>b.onclick=()=>{sel=+b.dataset.k;el.querySelectorAll('.bkOpt').forEach(o=>o.classList.toggle('on',o===b))});
