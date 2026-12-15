@@ -230,6 +230,9 @@
     "17-teoriyanyn-oryssha-agylshynsha": [
       "@@DATA i18n/theory.json WOI_TH_DATA",
       "js/17-teoriyanyn-oryssha-agylshynsha.js"
+    ],
+    "18-mentra-shell": [
+      "js/18-mentra-shell.js"
     ]
   }
 }

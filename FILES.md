@@ -26,7 +26,7 @@
 | `src/pages/topics.html` | Тақырыптар | 0.1 КБ |
 | `src/pages/trainer.html` | Тренажер | 2.2 КБ |
 | `src/pages/wardrobe.html` | Гардероб | 0.1 КБ |
-| `src/index.html` | Бет үлгісі: head, мәзір (nav), терезелер, footer | 17.7 КБ |
+| `src/index.html` | Бет үлгісі: head, мәзір (nav), терезелер, footer | 17.8 КБ |
 
 ## Скрипттер (`src/js/`, `src/build.json`-дағы ретпен біріктіріледі)
 
@@ -43,7 +43,7 @@
 | `05-kiru-terezesi.js` | кіру терезесі | 3.5 КБ |
 | `06-progress-zhane-esepter-zhurnaly-mugalimg.js` | прогресс және есептер журналы мұғалімге | 1.2 КБ |
 | `07-mugalim-kabineti.js` | МҰҒАЛІМ КАБИНЕТІ | 16.3 КБ |
-| `08-theme.js` | THEME | 1.9 КБ |
+| `08-theme.js` | THEME | 2.0 КБ |
 | `09-nav.js` | NAV | 0.8 КБ |
 | `10-svg-helpers.js` | SVG HELPERS | 1.5 КБ |
 | `11-drag-engine-one-listener-set-per-svg-poi.js` | DRAG ENGINE: one listener set per svg, pointer capture | 0.8 КБ |
@@ -283,13 +283,17 @@ AI көмекші терезесі
 | `09-7-mugalim-analitikasy.js` | 7. Мұғалім аналитикасы | 3.4 КБ |
 | `10-navigatsiya-learn-practice-analytics.js` | навигация: LEARN / PRACTICE / ANALYTICS | 0.6 КБ |
 
-### `src/js/16-til-auystyrgysh-qaz-rus-eng.js` (283.8 КБ)
+### `src/js/16-til-auystyrgysh-qaz-rus-eng.js` (284.7 КБ)
 
 Тіл ауыстырғыш: ҚАЗ / РУС / ENG
 
 ### `src/js/17-teoriyanyn-oryssha-agylshynsha.js` (3.9 КБ)
 
 Теорияның орысша/ағылшынша аудармасы Деректер: `src/i18n/theory.json` (862.9 КБ, сайтта керек кезде жүктеледі).
+
+### `src/js/18-mentra-shell.js` (6.2 КБ)
+
+AI-Mentra стиліндегі қабық ===== Бар мәзір (<nav>) сол жақ панельге айналады, ал монета, кіру, тіл, палитра си
 
 ## Стильдер
 
@@ -299,6 +303,7 @@ AI көмекші терезесі
 | `src/styles/02-dpn.css` |  | 0.7 КБ |
 | `src/styles/03-tchbody.css` |  | 0.5 КБ |
 | `src/styles/04-aibtn.css` |  | 1.7 КБ |
+| `src/styles/05-mentra.css` | AI-Mentra стиліндегі қабық: сол жақ мәзір, ақ карталар, алтын жиек ===== Түстер палитраға байланған: --h (негі | 13.5 КБ |
 
 ## Құралдар
 
