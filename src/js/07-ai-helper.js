@@ -3,12 +3,12 @@
 const EP=window.WOI_AI_ENDPOINT||'',MAX=25;let sample=null,hist=[],busy=false,n=0;
 const $=id=>document.getElementById(id),btn=$('aiBtn'),box=$('aiBox'),msgs=$('aiMsgs'),inp=$('aiIn');
 const add=(t,u)=>{const d=document.createElement('div');d.className='aiM'+(u?' aiU':'');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
-const show=()=>{btn.style.display='block';if(!msgs.children.length)add('Сәлем! Шеңбер геометриясы бойынша сұра: ашық есептің қай жерінде тұрып қалдың? Дайын жауапты емес, бағыт беремін.')};
+const show=()=>{btn.style.display='block';if(!msgs.children.length)add('Сәлем! Геометрия бойынша сұра: ашық есептің қай жерінде тұрып қалдың? Дайын жауапты емес, бағыт беремін.')};
 if(EP)show();
 try{if(window.claude&&claude.use)claude.use('sample').then(s=>{if(s){sample=s;show()}}).catch(()=>{})}catch(e){}
 btn.onclick=()=>{const o=box.style.display==='flex';box.style.display=o?'none':'flex';btn.setAttribute('aria-expanded',String(!o));if(!o)inp.focus()};
 $('aiX').onclick=()=>{box.style.display='none';btn.setAttribute('aria-expanded','false');btn.focus()};
-function sys(){const c=window.WOI_AI_CTX&&WOI_AI_CTX();let s='Сен — WOI платформасының шеңбер геометриясы бойынша көмекші мұғалімісің. Тек қазақ тілінде, қысқа әрі түсінікті жауап бер. Тек шеңбер геометриясы туралы сөйле, басқа тақырыпқа сыпайы бас тарт. Дайын жауапты бірден айтпа: алдымен бағыттаушы сұрақ немесе келесі қадамды бер. Дайын жауапты оқушы нақты талап еткенде ғана, шешу жолымен бірге айт. Математикалық қате жібермеу үшін төмендегі тексерілген деректерге сүйен; оларға қайшы келме.';
+function sys(){const c=window.WOI_AI_CTX&&WOI_AI_CTX();let s='Сен — WOI платформасының геометрия бойынша көмекші мұғалімісің. Тек қазақ тілінде, қысқа әрі түсінікті жауап бер. Тек геометрия туралы сөйле, басқа тақырыпқа сыпайы бас тарт. Дайын жауапты бірден айтпа: алдымен бағыттаушы сұрақ немесе келесі қадамды бер. Дайын жауапты оқушы нақты талап еткенде ғана, шешу жолымен бірге айт. Математикалық қате жібермеу үшін төмендегі тексерілген деректерге сүйен; оларға қайшы келме.';
 if(c)s+='\n\nАшық есеп ('+c.code+'): '+c.q+'\nДұрыс жауап: '+c.answer+'\nТексерілген шешу жолы: '+c.steps.join(' ')+'\nОқушының соңғы жауабы: '+(c.last||'әлі жоқ');return s}
 async function ask(){const S=sys();
 if(sample){const t=hist.map(m=>(m.role==='user'?'Оқушы: ':'Көмекші: ')+m.content).join('\n');const r=await sample(S+'\n\nСұхбат:\n'+t+'\nКөмекші:',{cache:false});return r.text}

@@ -205,6 +205,8 @@ body.lesson #lessonBar{display:flex}body.lesson{font-size:118%}body.lesson .wrap
 /* сызба құрастыру тақтасы */
 #bkFig{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;min-width:0}
 #bkOrig{justify-content:center}
+.bdFig{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;max-width:640px;min-width:0;margin:0 auto}.bdOrig{display:flex;justify-content:center}
+.qsvgwrap .bdSvg{max-width:none;background-image:none}.bdFree{color:var(--ink-soft);font-size:14px;margin:4px 0 0;line-height:1.5}
 .bdTabs,.bdBar{display:flex;flex-wrap:wrap;gap:6px}
 .bdBar .bkChip{padding:6px 11px;font-size:13px}.bdBar .bkChip b{font-weight:800;margin-right:2px}
 .bdMsg{font-size:13px;color:var(--ink-soft);height:54px;overflow:hidden;margin:6px 0;line-height:1.4}
@@ -306,3 +308,42 @@ footer{border-top-color:color-mix(in srgb,var(--brand) 25%,var(--line))}
 @keyframes handle{50%{filter:drop-shadow(0 0 9px var(--brand))}}
 
 .bkImg{max-width:100%;height:auto;background:#fff;border-radius:8px}.bkInM{margin-bottom:8px}
+
+/* ---------- интерактивті сызбалар: әдемілеу ---------- */
+.tcard svg,.wbox svg{border:1px solid color-mix(in srgb,var(--brand) 16%,var(--line));box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 40%,transparent),0 6px 18px -12px color-mix(in srgb,var(--brand) 45%,transparent);border-radius:14px}
+:is(.tcard,.wbox,.qsvgwrap,#bkOrig) svg :is(line,path,polyline,polygon,circle,ellipse){stroke-linecap:round;stroke-linejoin:round}
+:is(.tcard,.wbox,.qsvgwrap,#bkOrig) svg text{paint-order:stroke;stroke:var(--panel2);stroke-width:3.5px;stroke-linejoin:round;font-weight:700;letter-spacing:.2px}
+:is(.tcard,.wbox) svg [data-h]{filter:drop-shadow(0 2px 3px color-mix(in srgb,var(--brand) 45%,transparent));transition:r .15s,filter .15s}
+:is(.tcard,.wbox) svg [data-h]:hover{r:10;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--brand) 70%,transparent))}
+:is(.tcard,.wbox) svg [data-h]:active{cursor:grabbing;r:11}
+:is(.tcard,.wbox) svg .dash{stroke-dasharray:5 5}
+.tcard .try{align-self:flex-start;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.tcard .live{margin-top:0;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand) 7%,var(--panel2));border:1px solid color-mix(in srgb,var(--brand) 14%,var(--line));font-variant-numeric:tabular-nums;line-height:1.55;min-height:20px}
+.tcard .live:empty{display:none}
+.tcard .live b{font-weight:800}
+.wbox{display:flex;flex-direction:column;gap:10px}
+.wbox input[type=range]{accent-color:var(--brand);height:22px;cursor:pointer}
+.wbox label{font-size:13.5px;color:var(--ink-soft);display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.wbox :is(button,select){border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;transition:background .15s,border-color .15s}
+.wbox button:hover{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--panel))}
+.wbox :is(button.on,button[aria-pressed=true]){background:var(--brand);color:var(--on-brand,#fff);border-color:var(--brand)}
+@media (prefers-reduced-motion:reduce){:is(.tcard,.wbox) svg [data-h]{transition:none}}
+
+/* ---------- телефон: есеп, сызу тақтасы, интерактивтер ---------- */
+.bkKeys{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.bkKey{min-width:42px;font-weight:700;font-size:16px;padding:6px 12px}
+.bkQ,.qtext,#tpPane{overflow-wrap:break-word}
+#tpPane :is(img,svg){max-width:100%}
+#tpPane table{display:block;max-width:100%;overflow-x:auto}
+.bkTask>*,.tcard,.wbox{min-width:0}
+@media(max-width:600px){
+  .bkTask{padding:14px;gap:16px}
+  .bkQ{font-size:16px}
+  .bkIn{max-width:none}
+  .bdBar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:6px}
+  .bdBar .bkChip{flex:0 0 auto;padding:7px 10px}
+  .bdMsg{height:auto;min-height:36px;font-size:12.5px}
+  .wbox label{flex-wrap:wrap;gap:6px}
+  .wbox input[type=range]{flex:1 1 100%;width:100%;height:28px}
+  .tcard .live{font-size:13px}
+  #tpTabs .btn{padding:8px 13px;font-size:14px}
+}

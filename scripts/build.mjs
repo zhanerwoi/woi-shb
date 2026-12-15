@@ -17,7 +17,9 @@ export function build({ single = false } = {}) {
   };
   const bundle = name => {
     const parts = cfg.bundles[name]; if (!parts) throw new Error('build.json-да жоқ скрипт: ' + name);
-    const code = parts.map(p => p === '@@BALIMG' ? balimg() : read(p)).join('\n');
+    // @@DATA <файл.json> <АЙНЫМАЛЫ>: бір файлдық нұсқада — window.АЙНЫМАЛЫ=<json>; сайтта — assets/<файл.json> (керек кезде жүктеледі)
+    const code = parts.filter(p => single || !p.startsWith('@@DATA ')).map(p => p === '@@BALIMG' ? balimg()
+      : p.startsWith('@@DATA ') ? (([, rel, v]) => `window.${v}=${JSON.stringify(JSON.parse(read(rel)))};`)(p.split(' ')) : read(p)).join('\n');
     if (/<\/script/i.test(code)) throw new Error(`«${name}» скриптінде </script тіркесі бар — оны <\\/script деп жазыңыз.`);
     return code;
   };
@@ -32,6 +34,9 @@ export function build({ single = false } = {}) {
 // сайтқа шығатын суреттер: src/assets/balayan/<кілт>.jpg → assets/balayan/<кілт>.jpg
 export function siteAssets() {
   const dir = path.join(SRC, 'assets/balayan'), out = new Map();
+  // аудармалар сияқты деректер: src/<файл.json> → assets/<файл.json> (бір жолға сығылған)
+  const cfg = JSON.parse(read('build.json'));
+  for (const p of Object.values(cfg.bundles).flat()) if (p.startsWith('@@DATA ')) { const rel = p.split(' ')[1]; out.set('assets/' + rel, Buffer.from(JSON.stringify(JSON.parse(read(rel))))); }
   if (!fs.existsSync(path.join(dir, 'order.json'))) return out;
   for (const k of JSON.parse(fs.readFileSync(path.join(dir, 'order.json'), 'utf8'))) out.set(`assets/balayan/${k}.jpg`, fs.readFileSync(path.join(dir, `${k}.jpg`)));
   return out;
@@ -55,6 +60,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } else {
     fs.writeFileSync(out, html);
     for (const [rel, buf] of assets) { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); if (!fs.existsSync(p) || !fs.readFileSync(p).equals(buf)) fs.writeFileSync(p, buf); }
-    console.log(`Жиналды: index.html (${(Buffer.byteLength(html) / 1024).toFixed(0)} КБ) + ${assets.size} сурет assets/balayan/ ішінде`);
+    console.log(`Жиналды: index.html (${(Buffer.byteLength(html) / 1024).toFixed(0)} КБ) + ${assets.size} файл assets/ ішінде`);
   }
 }

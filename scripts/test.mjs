@@ -19,7 +19,14 @@ vc.on('error', (...a) => { const t = a.map(String).join(' '); if (!/katex|fetch|
 const dom = new JSDOM(html, {
   runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://zhanerwoi.github.io/', virtualConsole: vc,
   beforeParse(w) {
-    w.fetch = () => Promise.reject(new Error('network off (test)'));
+    // желі жоқ: тек сайттың өз файлдары (assets/…) дисктен беріледі
+    w.fetch = url => {
+      const rel = String(url).replace(/^https:\/\/zhanerwoi\.github\.io\//, '');
+      const p = path.join(path.dirname(file), rel);
+      if (/^assets\//.test(rel) && fs.existsSync(p)) { const body = fs.readFileSync(p, 'utf8'); return Promise.resolve({ ok: true, status: 200, json: async () => JSON.parse(body), text: async () => body }); }
+      if (/^assets\//.test(rel)) return Promise.resolve({ ok: false, status: 404, json: async () => ({}), text: async () => '' });
+      return Promise.reject(new Error('network off (test)'));
+    };
     w.matchMedia = w.matchMedia || (() => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} }));
     w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = function () {};
     w.SVGElement.prototype.getBBox = () => ({ x: 0, y: 0, width: 10, height: 10 });
@@ -74,6 +81,19 @@ else if (/const BALIMG=null;/.test(html)) {
   const missing = keys.filter(k => !fs.existsSync(path.join(path.dirname(file), 'assets/balayan', k + '.jpg')));
   ok(keys.length > 0 && missing.length === 0, `Балаян сызбалары: ${keys.length} сурет assets/balayan/ ішінде` + (missing.length ? ` — жоқ: ${missing.slice(0, 5).join(', ')}` : ''));
   ok(/const balImg=k=>BALIMG\?/.test(html) && /balImg\(x\.img\)/.test(html), 'сызба суреттері balImg() арқылы файлдан жүктеледі');
+}
+
+// тіл ауыстыру: РУС таңдағанда теория аудармасы жүктеліп, қолданылады; ҚАЗ-ға қайту
+if (typeof w.setLang === 'function' && w.WOI_TH) {
+  const b = errors.length;
+  try { w.setLang('ru'); } catch (e) { errors.push('setLang(ru): ' + e.message); }
+  for (let i = 0; i < 40 && !w.WOI_TH.size; i++) await new Promise(r => setTimeout(r, 50));
+  await new Promise(r => setTimeout(r, 100));
+  let ruOk = false, kkOk = false;
+  try { ruOk = w.WOI_TH.size > 1000 && w.WOI_TH.trS('Мысал', 'ru') === 'Пример' && w.eval('JSON.stringify(TOPIC_PAGES)').includes('Понятие о геометрических фигурах'); } catch (e) { errors.push('ru: ' + e.message); }
+  ok(ruOk && errors.length === b, `РУС: теория аудармасы жүктелді (${w.WOI_TH.size} үзінді) және тақырыптарға қолданылды`);
+  try { w.setLang('kk'); kkOk = w.eval('JSON.stringify(TOPIC_PAGES)').includes('Геометриялық фигуралар туралы түсінік'); } catch (e) { errors.push('kk: ' + e.message); }
+  ok(kkOk, 'ҚАЗ-ға қайтқанда түпнұсқа мәтін оралады');
 }
 
 const late = errors.length;
