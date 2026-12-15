@@ -26,7 +26,7 @@
 | `src/pages/topics.html` | Тақырыптар | 0.1 КБ |
 | `src/pages/trainer.html` | Тренажер | 2.2 КБ |
 | `src/pages/wardrobe.html` | Гардероб | 0.1 КБ |
-| `src/index.html` | Бет үлгісі: head, мәзір (nav), терезелер, footer | 17.1 КБ |
+| `src/index.html` | Бет үлгісі: head, мәзір (nav), терезелер, footer | 17.7 КБ |
 
 ## Скрипттер (`src/js/`, `src/build.json`-дағы ретпен біріктіріледі)
 

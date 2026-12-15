@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="WOI — қазақ тіліндегі геометрия платформасы: тақырыптар, есептер банкі, тренажер, интерактивті сызбалар және AI көмекші.">
+<meta name="theme-color" content="#5b2bb5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b2bb5'/%3E%3Cpath d='M12 18l8 28 12-20 12 20 8-28' fill='none' stroke='%23f2c14e' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>WOI — Геометрия</title>
 <style>
 /* PALETTE TOKENS: --h = негізгі түс (күлгін), --ah = екінші түс (алтын) */
@@ -2671,18 +2674,18 @@ bind(box,S,draw);draw()}}]);
 </style>
 <script>window.WOI_AI_ENDPOINT='https://crimson-rice-261a.zhanerwoi.workers.dev';</script>
 <button id="aiBtn" type="button" aria-expanded="false" aria-controls="aiBox">AI көмекші</button>
-<div id="aiBox" role="dialog" aria-label="AI көмекші"><div id="aiHd"><span>Шеңбер геометриясы көмекшісі</span><button type="button" id="aiX" aria-label="Жабу">×</button></div><div id="aiMsgs" aria-live="polite"></div><div id="aiNote">AI қателесуі мүмкін. Дұрыс жауапты «Жауапты тексеру» түймесі береді.</div><form id="aiForm"><input id="aiIn" autocomplete="off" placeholder="Сұрағыңды жаз" maxlength="600"><button id="aiSend">Жіберу</button></form></div>
+<div id="aiBox" role="dialog" aria-label="AI көмекші"><div id="aiHd"><span>Геометрия көмекшісі</span><button type="button" id="aiX" aria-label="Жабу">×</button></div><div id="aiMsgs" aria-live="polite"></div><div id="aiNote">AI қателесуі мүмкін. Дұрыс жауапты «Жауапты тексеру» түймесі береді.</div><form id="aiForm"><input id="aiIn" autocomplete="off" placeholder="Сұрағыңды жаз" maxlength="600"><button id="aiSend">Жіберу</button></form></div>
 <script>
 (function(){
 const EP=window.WOI_AI_ENDPOINT||'',MAX=25;let sample=null,hist=[],busy=false,n=0;
 const $=id=>document.getElementById(id),btn=$('aiBtn'),box=$('aiBox'),msgs=$('aiMsgs'),inp=$('aiIn');
 const add=(t,u)=>{const d=document.createElement('div');d.className='aiM'+(u?' aiU':'');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
-const show=()=>{btn.style.display='block';if(!msgs.children.length)add('Сәлем! Шеңбер геометриясы бойынша сұра: ашық есептің қай жерінде тұрып қалдың? Дайын жауапты емес, бағыт беремін.')};
+const show=()=>{btn.style.display='block';if(!msgs.children.length)add('Сәлем! Геометрия бойынша сұра: ашық есептің қай жерінде тұрып қалдың? Дайын жауапты емес, бағыт беремін.')};
 if(EP)show();
 try{if(window.claude&&claude.use)claude.use('sample').then(s=>{if(s){sample=s;show()}}).catch(()=>{})}catch(e){}
 btn.onclick=()=>{const o=box.style.display==='flex';box.style.display=o?'none':'flex';btn.setAttribute('aria-expanded',String(!o));if(!o)inp.focus()};
 $('aiX').onclick=()=>{box.style.display='none';btn.setAttribute('aria-expanded','false');btn.focus()};
-function sys(){const c=window.WOI_AI_CTX&&WOI_AI_CTX();let s='Сен — WOI платформасының шеңбер геометриясы бойынша көмекші мұғалімісің. Тек қазақ тілінде, қысқа әрі түсінікті жауап бер. Тек шеңбер геометриясы туралы сөйле, басқа тақырыпқа сыпайы бас тарт. Дайын жауапты бірден айтпа: алдымен бағыттаушы сұрақ немесе келесі қадамды бер. Дайын жауапты оқушы нақты талап еткенде ғана, шешу жолымен бірге айт. Математикалық қате жібермеу үшін төмендегі тексерілген деректерге сүйен; оларға қайшы келме.';
+function sys(){const c=window.WOI_AI_CTX&&WOI_AI_CTX();let s='Сен — WOI платформасының геометрия бойынша көмекші мұғалімісің. Тек қазақ тілінде, қысқа әрі түсінікті жауап бер. Тек геометрия туралы сөйле, басқа тақырыпқа сыпайы бас тарт. Дайын жауапты бірден айтпа: алдымен бағыттаушы сұрақ немесе келесі қадамды бер. Дайын жауапты оқушы нақты талап еткенде ғана, шешу жолымен бірге айт. Математикалық қате жібермеу үшін төмендегі тексерілген деректерге сүйен; оларға қайшы келме.';
 if(c)s+='\n\nАшық есеп ('+c.code+'): '+c.q+'\nДұрыс жауап: '+c.answer+'\nТексерілген шешу жолы: '+c.steps.join(' ')+'\nОқушының соңғы жауабы: '+(c.last||'әлі жоқ');return s}
 async function ask(){const S=sys();
 if(sample){const t=hist.map(m=>(m.role==='user'?'Оқушы: ':'Көмекші: ')+m.content).join('\n');const r=await sample(S+'\n\nСұхбат:\n'+t+'\nКөмекші:',{cache:false});return r.text}
