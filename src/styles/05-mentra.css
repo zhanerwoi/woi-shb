@@ -138,3 +138,17 @@ body.wsh.wsbOpen #aiBtn,body.wsh.wsbOpen #aiBox{visibility:hidden}
 body.wsh .ljPill button{border-radius:18px;border:1px solid var(--line);background:var(--panel);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
 body.wsh .ljPill button:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 32px -14px color-mix(in srgb,var(--brand) 30%,transparent),0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
 body.wsh .ljPill b{color:var(--gold-deep);letter-spacing:.09em}
+
+/* ---------- рөлдер: оқушы (қонақ) пен мұғалімнің жеке мәзірі ---------- */
+body:not(.role-teacher) [data-for="t"],body.role-teacher [data-for="s"]{display:none!important}
+body.role-teacher #coinPill,body.role-teacher #streakPill{display:none!important}
+body.wsh nav .wsbHd{display:block;margin:12px 10px 4px}
+body.wsh nav .wsbHead+.wsbHd,body.wsh nav .wsbHead+.wsbHd+.wsbHd{margin-top:2px}
+/* бет ретінде ашылатын профиль мен мұғалім кабинеті */
+.mbox.wpg{max-width:none;max-height:none;overflow:visible;animation:none;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12);padding:24px}
+.mbox.wpg.wnarrow{max-width:520px;margin:0 auto}
+#tchBody .tcCls{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+#tchBody .tcClsC{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .18s,box-shadow .18s}
+#tchBody .tcClsC:hover{border-color:var(--gold-deep);box-shadow:0 6px 18px -10px rgba(0,0,0,.25)}
+#tchBody .tcClsC.on{border-color:var(--gold-deep)}
+#tchBody .tcClsC b{font-size:18px;color:var(--head)}#tchBody .tcClsC span{font-size:13px;color:var(--ink-soft)}
