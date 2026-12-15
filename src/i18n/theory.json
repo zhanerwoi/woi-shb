@@ -49,7 +49,7 @@
 "M — AB ортасы, AM = 4,5 см. AB = ?": ["M — середина AB, AM = 4,5 см. AB = ?", "M is the midpoint of AB, AM = 4.5 cm. AB = ?"],
 "<b>9 см</b>.": ["<b>9 см</b>.", "<b>9 cm</b>."],
 "A, B, C бір түзуде, AB = 6, BC = 4. AC = ?": ["A, B, C лежат на одной прямой, AB = 6, BC = 4. AC = ?", "A, B, C lie on one line, AB = 6, BC = 4. AC = ?"],
-"B ортада болса 10, C A мен B арасында болса <b>2 немесе 10</b>.": ["Если B посередине — 10, если C между A и B — <b>2 или 10</b>.", "If B is in the middle it is 10; if C is between A and B it is 2 — so <b>2 or 10</b>."],
+"B нүктесі A мен C арасында болса AC = 10, ал C нүктесі A мен B арасында болса AC = 2. Жауабы: <b>10 немесе 2</b>.": ["Если B лежит между A и C, то AC = 10, а если C лежит между A и B, то AC = 2. Ответ: <b>10 или 2</b>.", "If B lies between A and C, AC = 10; if C lies between A and B, AC = 2. Answer: <b>10 or 2</b>."],
 "Кесінді және оның ұзындығы": ["Отрезок и его длина", "A segment and its length"],
 "A мен B ұштарын, C нүктесін сүйре. C нүктесі кесіндіде жатса, AC + CB = AB (1 бірлік = 1 см).": ["Перетаскивай концы A и B и точку C. Если C лежит на отрезке, то AC + CB = AB (1 единица = 1 см).", "Drag endpoints A and B and point C. If C lies on the segment, AC + CB = AB (1 unit = 1 cm)."],
 "Ұзындық өлшем бірліктері және өлшеу": ["Единицы длины и измерение", "Units of length and measuring"],

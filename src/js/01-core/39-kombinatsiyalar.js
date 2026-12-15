@@ -73,5 +73,7 @@ window.bankRender=render;window.WOI_AI_CTX=()=>{if(!cur)return null;const x=T.fi
 const _ss=window.showSection;window.showSection=function(id){_ss(id);if(id==='bank'){cur=null;render()}};
 document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>showSection(b.dataset.sec));
 /* ішкі тексеру: барлық есептің жауабы, сызба нүктелері */
+/* тексеру скрипті (scripts/audit.mjs) үшін: есептер тізімі */
+window.WOI_BANK=()=>T;window.WOI_BANK_JUDGE=(x,v)=>judge(x,v);
 window.BANK_TEST=window.BT_=()=>T.map(x=>x.type==='num'?[x.code,judge(x,Array.isArray(x.a)?x.a.map(String):String(x.a)).ok]:[x.code,x.a>=0&&x.a<x.o.length]).filter(r=>!r[1]);
 })();
