@@ -40,7 +40,7 @@ for (const [name, parts] of Object.entries(cfg.bundles)) {
 out.push('## Стильдер', '', '| Файл | Не бар | Көлемі |', '|---|---|---|');
 for (const p of list('styles')) out.push(`| \`src/${p}\` | ${firstComment(p).replace(/\|/g, '/')} | ${kb(p)} |`);
 out.push('', '## Құралдар', '',
-  '- `node scripts/build.mjs` — `src/`-тен `index.html` жинайды; `--check` — сәйкестігін тексереді.',
+  '- `node scripts/build.mjs` — `src/`-тен `index.html` пен `assets/` жинайды; `--check` — сәйкестігін тексереді; `--single <файл>` — бәрі бір HTML файлда (оффлайн).',
   '- `node scripts/test.mjs` — жиналған сайтты тексереді (скрипт қателері, бөлімдер, тақырыптар, есептердің жауаптары).',
   '- `node scripts/split.mjs <файл.html>` — бір үлкен HTML файлды қайтадан `src/`-ке бөледі (жаңа нұсқаны қабылдағанда).', '');
 fs.writeFileSync(path.join(ROOT, 'FILES.md'), out.join('\n'));

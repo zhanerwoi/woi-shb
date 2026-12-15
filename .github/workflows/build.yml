@@ -5,9 +5,9 @@ name: Build site from src
 on:
   push:
     branches: [main]
-    paths: ["src/**", "scripts/**", "index.html", "package.json"]
+    paths: ["src/**", "scripts/**", "index.html", "assets/**", "package.json"]
   pull_request:
-    paths: ["src/**", "scripts/**", "index.html", "package.json"]
+    paths: ["src/**", "scripts/**", "index.html", "assets/**", "package.json"]
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
         run: |
           changed=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}")
           echo "$changed"
-          if echo "$changed" | grep -qx 'index.html' && ! echo "$changed" | grep -qE '^(src/|scripts/)'; then
+          if echo "$changed" | grep -qE '^(index\.html|assets/)' && ! echo "$changed" | grep -qE '^(src/|scripts/)'; then
             if ! node scripts/build.mjs --check; then
               echo "::error::index.html қолмен өзгертілген. Ол src/ қалтасынан жиналады — өзгерісті src/ ішіндегі файлға енгізіңіз (FILES.md қараңыз)."
               exit 1
@@ -45,9 +45,9 @@ jobs:
       - name: Commit built index.html
         if: github.event_name != 'pull_request'
         run: |
-          if [ -z "$(git status --porcelain -- index.html)" ]; then echo "index.html жаңа — коммит керек емес."; exit 0; fi
+          if [ -z "$(git status --porcelain -- index.html assets)" ]; then echo "index.html жаңа — коммит керек емес."; exit 0; fi
           git config user.name "woi-build"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git commit -m "build: index.html — src/ қалтасынан жиналды"
+          git add index.html assets
+          git commit -m "build: index.html, assets/ — src/ қалтасынан жиналды"
           git push

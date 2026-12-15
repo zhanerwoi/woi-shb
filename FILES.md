@@ -61,7 +61,7 @@
 | `23-progress.js` | PROGRESS | 2.3 КБ |
 | `24-woi-esepter-qory-zhana-bolim.js` | WOI Есептер қоры (жаңа бөлім) | 1.6 КБ |
 | `src/assets/balayan/*.jpg` | Балаян сызбалары (`BALIMG`): әр сурет — жеке JPEG, реті `order.json`-да | 75 сурет |
-| `25-woi-esepter-qory-zhana-bolim-jalgasy.js` | d: P — шеңбердегі нүктелер (градус), X — басқа нүктелер (R бірлігімен), M — ортасы, s — кесінділер, ds — штрих | 49.8 КБ |
+| `25-woi-esepter-qory-zhana-bolim-jalgasy.js` | d: P — шеңбердегі нүктелер (градус), X — басқа нүктелер (R бірлігімен), M — ортасы, s — кесінділер, ds — штрих | 50.1 КБ |
 | `26-kopzhaqtar-esepter-qory-syzbalary-3d-pro.js` | Көпжақтар: есептер қоры (сызбалары 3D проекцияда) | 5.4 КБ |
 | `27-prizma.js` | ПРИЗМА | 7.2 КБ |
 | `28-parallelepiped.js` | ПАРАЛЛЕЛЕПИПЕД | 5.8 КБ |
@@ -302,6 +302,6 @@ AI көмекші терезесі
 
 ## Құралдар
 
-- `node scripts/build.mjs` — `src/`-тен `index.html` жинайды; `--check` — сәйкестігін тексереді.
+- `node scripts/build.mjs` — `src/`-тен `index.html` пен `assets/` жинайды; `--check` — сәйкестігін тексереді; `--single <файл>` — бәрі бір HTML файлда (оффлайн).
 - `node scripts/test.mjs` — жиналған сайтты тексереді (скрипт қателері, бөлімдер, тақырыптар, есептердің жауаптары).
 - `node scripts/split.mjs <файл.html>` — бір үлкен HTML файлды қайтадан `src/`-ке бөледі (жаңа нұсқаны қабылдағанда).

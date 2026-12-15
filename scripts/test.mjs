@@ -65,9 +65,16 @@ if (typeof w.BANK_TEST === 'function') {
   ok(Array.isArray(r) && r.length === 0, 'есептер банкі: әр есептің жауабы тексерілді' + (r?.length ? ` — қате: ${JSON.stringify(r.slice(0, 10))}` : ''));
 }
 
-// Балаян сызбалары
+// Балаян сызбалары: бір файлдық нұсқада — base64, сайтта — assets/balayan/*.jpg
 const m = html.match(/const BALIMG=\{(.*?)\};/s);
-if (m) ok((m[1].match(/"\/9j\//g) || []).length > 0, 'Балаян сызбалары (JPEG) орнында');
+if (m) ok((m[1].match(/"\/9j\//g) || []).length > 0, 'Балаян сызбалары (JPEG) файлдың ішінде');
+else if (/const BALIMG=null;/.test(html)) {
+  const order = path.join(ROOT, 'src/assets/balayan/order.json');
+  const keys = fs.existsSync(order) ? JSON.parse(fs.readFileSync(order, 'utf8')) : [];
+  const missing = keys.filter(k => !fs.existsSync(path.join(path.dirname(file), 'assets/balayan', k + '.jpg')));
+  ok(keys.length > 0 && missing.length === 0, `Балаян сызбалары: ${keys.length} сурет assets/balayan/ ішінде` + (missing.length ? ` — жоқ: ${missing.slice(0, 5).join(', ')}` : ''));
+  ok(/const balImg=k=>BALIMG\?/.test(html) && /balImg\(x\.img\)/.test(html), 'сызба суреттері balImg() арқылы файлдан жүктеледі');
+}
 
 const late = errors.length;
 await new Promise(r => setTimeout(r, 200));
