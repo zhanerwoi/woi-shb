@@ -1,0 +1,168 @@
+/* ===== AI-Mentra стиліндегі қабық: сол жақ мәзір, ақ карталар, алтын жиек =====
+   Түстер палитраға байланған: --h (негізгі, күлгін) және --ah (алтын).
+   Логотип (.brand, шеңбер белгісі) өзгертілмейді, тек мәзірге көшеді. */
+:root{
+  --sbw:252px;
+  --gold:oklch(.86 .1 var(--ah));--gold-deep:oklch(.7 .12 var(--ah));--gold-ink:oklch(.45 .08 var(--ah));--gold-soft:oklch(.97 .025 var(--ah));
+  --sb-bg1:oklch(.29 .13 var(--h));--sb-bg2:oklch(.22 .1 var(--h));--sb-ink:oklch(.9 .03 var(--h));--sb-mute:oklch(.75 .05 var(--h));
+}
+:root[data-theme="light"]{
+  --bg:oklch(.982 .006 var(--ah));--panel:#fff;--panel2:oklch(.965 .012 var(--ah));
+  --ink:oklch(.26 .06 var(--h));--ink-soft:oklch(.47 .04 var(--h));--line:oklch(.91 .02 var(--ah));
+  --brand:oklch(.42 .15 var(--h));--brand2:oklch(.5 .15 var(--h));--brand-soft:oklch(.95 .03 var(--h));
+  --head:oklch(.36 .14 var(--h));--on-brand:#fff;
+}
+:root[data-theme="light"] .bgfx{opacity:.35}
+body.wsh{font-family:'Inter','Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body.wsh h1,body.wsh h2,body.wsh h3{font-family:'Manrope','Inter',system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
+body.wsh ::selection{background:var(--gold);color:var(--sb-bg2)}
+body.wsh :focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+
+/* ---------- сол жақ мәзір ---------- */
+body.wsh nav{position:fixed;top:0;left:0;bottom:0;width:var(--sbw);z-index:200;border:0;border-right:1px solid color-mix(in srgb,var(--gold) 22%,transparent);
+  background:radial-gradient(120% 60% at 0% 0%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 60%),linear-gradient(180deg,var(--sb-bg1),var(--sb-bg2));
+  backdrop-filter:none;padding-top:env(safe-area-inset-top,0px);transition:width .3s cubic-bezier(.2,.8,.2,1),transform .3s cubic-bezier(.2,.8,.2,1)}
+body.wsh nav .navrow{flex-direction:column;align-items:stretch;height:100%;max-width:none;margin:0;padding:16px 12px 14px;gap:4px;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin}
+body.wsh nav .wsbHead{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 10px;margin-bottom:6px}
+body.wsh nav .brand{color:var(--gold);margin:0;font-size:22px;flex:1;min-width:0}
+body.wsh nav .brand::before{border-color:var(--gold);background:linear-gradient(135deg,transparent 45%,var(--gold) 45% 55%,transparent 55%)}
+body.wsh .wsbHd{margin:6px 10px 6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--gold) 85%,var(--sb-mute))}
+body.wsh .wsbSep{height:1px;margin:4px 12px 10px;background:color-mix(in srgb,var(--gold) 25%,transparent)}
+body.wsh nav .navbtn{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;font-size:14.5px;font-weight:500;color:var(--sb-ink);background:transparent;border:1px solid transparent;text-align:left;transition:background .18s,color .18s,border-color .18s,transform .18s}
+body.wsh nav .navbtn:hover{background:rgba(255,255,255,.08);border-color:color-mix(in srgb,var(--gold) 20%,transparent);color:#fff;transform:translateX(2px)}
+body.wsh nav .navbtn.active{background:var(--gold);color:var(--sb-bg2);font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 6px 14px -8px rgba(0,0,0,.45);transform:none}
+body.wsh .wsbIc{width:20px;height:20px;flex:0 0 20px;display:inline-flex}
+body.wsh .wsbIc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.wsh .wsbTx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.wsh .wsbFill{flex:1}
+body.wsh .wsbTog{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;cursor:pointer;
+  background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);transition:background .2s,color .2s}
+body.wsh .wsbTog:hover{background:var(--gold);color:var(--sb-bg2)}
+body.wsh .wsbTog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+body.wsh .wsbFoot{font-size:12px;line-height:1.5;color:var(--sb-mute);padding:10px 12px 0;border-top:1px solid color-mix(in srgb,var(--gold) 18%,transparent);margin-top:8px}
+body.wsh .wsbFoot b{color:var(--sb-ink);font-weight:600}
+
+/* жиналған мәзір (тек компьютерде) */
+@media(min-width:1024px){
+  body.wsh.wrail{--sbw:76px}
+  body.wsh.wrail nav .navrow{padding-inline:12px}
+  body.wsh.wrail nav .wsbHead{flex-direction:column;padding:0;gap:10px}
+  body.wsh.wrail nav .brand{font-size:0;flex:none}
+  body.wsh.wrail nav .brand::before{margin:0}
+  body.wsh.wrail nav .navbtn{justify-content:center;padding:0;width:48px;margin:0 auto}
+  body.wsh.wrail nav .navbtn:hover{transform:none}
+  body.wsh.wrail .wsbTx,body.wsh.wrail .wsbHd,body.wsh.wrail .wsbFoot{display:none}
+  body.wsh.wrail .wsbTog svg{transform:rotate(180deg)}
+  body.wsh{padding-left:var(--sbw);transition:padding-left .3s cubic-bezier(.2,.8,.2,1)}
+  body.wsh .wtopMob{display:none!important}
+}
+
+/* ---------- жоғарғы жолақ ---------- */
+body.wsh .wtop{position:sticky;top:0;z-index:150;display:flex;align-items:center;gap:8px;min-height:64px;padding:10px 24px;padding-top:calc(10px + env(safe-area-inset-top,0px));
+  background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body.wsh .wtopT{display:flex;flex-direction:column;min-width:0;margin-right:auto}
+body.wsh .wtopEy{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-deep)}
+body.wsh .wtopH{font:700 18px/1.25 'Manrope','Inter',sans-serif;color:var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.wsh .wtopTools{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+body.wsh .wtopTools::-webkit-scrollbar{display:none}
+body.wsh .wtopTools>*{flex:0 0 auto}
+body.wsh .wtopTools .iconbtn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;width:38px;height:38px}
+body.wsh .wtopTools .iconbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.wsh .wtopTools .iconbtn:hover{border-color:var(--gold);background:var(--gold-soft)}
+:root[data-theme="dark"] body.wsh .wtopTools .iconbtn:hover{background:color-mix(in srgb,var(--gold) 14%,var(--panel))}
+body.wsh .wtopTools .btn.ghost{border-radius:12px}
+body.wsh .wtopMob{display:inline-flex;align-items:center;gap:10px}
+body.wsh .wtopMob .brand{color:var(--brand);margin:0;font-size:19px}
+body.wsh #wsbBurger{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+body.wsh #wsbBurger svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body.wsh #wsbShade{display:none}
+
+/* телефон мен планшет: мәзір сырғымалы панель болады */
+@media(max-width:1023.98px){
+  body.wsh nav{transform:translateX(-102%);width:min(84vw,290px);box-shadow:none}
+  body.wsh.wsbOpen nav{transform:none;box-shadow:0 30px 80px -10px rgba(0,0,0,.6)}
+  body.wsh.wsbOpen #wsbShade{display:block;position:fixed;inset:0;z-index:190;background:rgba(10,6,20,.45);backdrop-filter:blur(2px)}
+  body.wsh .wtop{padding-inline:14px;flex-wrap:wrap;row-gap:8px}
+  body.wsh .wtopT{display:none}
+  body.wsh .wtopMob{margin-right:auto}
+  body.wsh nav .wsbTog{display:none}
+}
+@media(max-width:600px){body.wsh .wtopTools{order:3;width:100%}}
+
+/* ---------- карталар мен бөлімдер (AI-Mentra: ақ карта, жұқа сызық, алтын жиек) ---------- */
+body.wsh section{padding:34px 0 70px}
+body.wsh .wrap{max-width:1120px;padding:0 24px}
+body.wsh .card,body.wsh .tcard,body.wsh .pcard,body.wsh .qcard,body.wsh .heroSvgBox{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 1px 2px color-mix(in srgb,var(--brand) 5%,transparent),0 2px 8px -2px color-mix(in srgb,var(--brand) 8%,transparent);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+body.wsh .card:hover,body.wsh .tcard:hover,body.wsh .pcard:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 32px -14px color-mix(in srgb,var(--brand) 30%,transparent),0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+body.wsh .btn{border-radius:12px}
+body.wsh .btn.primary{background:var(--brand);color:var(--on-brand);box-shadow:0 6px 16px -10px var(--brand)}
+body.wsh .btn.primary:hover{background:var(--brand2)}
+body.wsh .btn.ghost:hover{border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
+:root[data-theme="dark"] body.wsh .btn.ghost:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+
+/* тақырыптар: сынып — бөлім карточкасы, тақырыпша — нөмірлі жол */
+body.wsh #tpMenu details.proofbox{display:block;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:0;overflow:hidden;margin-bottom:10px!important;transition:border-color .25s,box-shadow .25s}
+body.wsh #tpMenu details.proofbox[open]{border-color:color-mix(in srgb,var(--gold) 70%,var(--line));box-shadow:0 14px 32px -18px color-mix(in srgb,var(--brand) 35%,transparent)}
+body.wsh #tpMenu details.proofbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:16px 18px;font-size:15.5px;
+  background:linear-gradient(90deg,var(--panel) 0%,color-mix(in srgb,var(--gold) 12%,var(--panel)) 100%)}
+body.wsh #tpMenu details.proofbox>summary::-webkit-details-marker{display:none}
+body.wsh #tpMenu details.proofbox>summary::after{content:'';margin-left:auto;width:9px;height:9px;border-right:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg);transition:transform .25s}
+body.wsh #tpMenu details.proofbox[open]>summary::after{transform:rotate(45deg)}
+body.wsh #tpMenu details.proofbox[open]>summary{border-bottom:1px solid var(--line)}
+body.wsh #tpMenu details.proofbox>summary b{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:8px;background:var(--brand);color:var(--gold);font:700 13px/1 'Manrope',sans-serif}
+:root[data-theme="dark"] body.wsh #tpMenu details.proofbox>summary b{background:var(--sb-bg1)}
+body.wsh #tpMenu details.proofbox>div{padding:8px 14px 14px;margin-top:0!important;counter-reset:wtp}
+body.wsh #tpMenu .choiceBtn{counter-increment:wtp;display:flex!important;align-items:center;gap:12px;padding:10px 44px 10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);
+  font-weight:600;position:relative;transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,box-shadow .22s,background .22s}
+body.wsh #tpMenu .choiceBtn::before{content:counter(wtp,decimal-leading-zero);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:30px;padding:0 6px;border-radius:9px;
+  background:var(--brand-soft);color:var(--brand);font:700 12.5px/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums}
+body.wsh #tpMenu .choiceBtn::after{content:'';position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:translateY(-50%) rotate(45deg);opacity:.45;transition:right .22s,opacity .22s}
+body.wsh #tpMenu .choiceBtn:not(:disabled):hover{transform:translateX(4px);border-color:var(--gold);background:linear-gradient(90deg,var(--panel),color-mix(in srgb,var(--gold) 9%,var(--panel)));box-shadow:0 10px 24px -16px color-mix(in srgb,var(--brand) 40%,transparent)}
+body.wsh #tpMenu .choiceBtn:not(:disabled):hover::before{background:var(--brand);color:var(--gold)}
+body.wsh #tpMenu .choiceBtn:not(:disabled):hover::after{right:12px;opacity:.9}
+
+/* есептер қоры: нөмірлі плиткалар */
+body.wsh .bkNum{border-radius:14px;border:1px solid var(--line);background:var(--panel);transition:transform .2s,border-color .2s,box-shadow .2s}
+body.wsh .bkNum:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 10px 22px -14px color-mix(in srgb,var(--brand) 40%,transparent)}
+body.wsh .bkChip,body.wsh .wrTab,body.wsh .practiceTabs .btn{border-radius:10px}
+body.wsh .bkChip.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+
+footer{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){
+  body.wsh nav,body.wsh .card,body.wsh .tcard,body.wsh .pcard,body.wsh #tpMenu .choiceBtn,body.wsh .bkNum{transition:none}
+  body.wsh .card:hover,body.wsh .tcard:hover,body.wsh .pcard:hover,body.wsh #tpMenu .choiceBtn:hover,body.wsh .bkNum:hover{transform:none}
+}
+body.wsh.wsbOpen #aiBtn,body.wsh.wsbOpen #aiBox{visibility:hidden}
+/* басты беттегі үш карта: AI-Mentra карточкасы сияқты */
+body.wsh .ljPill button{border-radius:18px;border:1px solid var(--line);background:var(--panel);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+body.wsh .ljPill button:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 32px -14px color-mix(in srgb,var(--brand) 30%,transparent),0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+body.wsh .ljPill b{color:var(--gold-deep);letter-spacing:.09em}
+
+/* ---------- рөлдер: оқушы (қонақ) пен мұғалімнің жеке мәзірі ---------- */
+body:not(.role-teacher) [data-for="t"],body.role-teacher [data-for="s"],body:not(.role-admin) [data-for="a"],body.role-admin [data-for="t"]{display:none!important}
+body.role-teacher #coinPill,body.role-teacher #streakPill{display:none!important}
+body.wsh nav .wsbHd{display:block;margin:12px 10px 4px}
+body.wsh nav .wsbHead+.wsbHd,body.wsh nav .wsbHead+.wsbHd+.wsbHd{margin-top:2px}
+/* бет ретінде ашылатын профиль мен мұғалім кабинеті */
+.mbox.wpg{max-width:none;max-height:none;overflow:visible;animation:none;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12);padding:24px}
+.mbox.wpg.wnarrow{max-width:520px;margin:0 auto}
+#tchBody .tcCls{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+#tchBody .tcClsC{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .18s,box-shadow .18s}
+#tchBody .tcClsC:hover{border-color:var(--gold-deep);box-shadow:0 6px 18px -10px rgba(0,0,0,.25)}
+#tchBody .tcClsC.on{border-color:var(--gold-deep)}
+#tchBody .tcClsC b{font-size:18px;color:var(--head)}#tchBody .tcClsC span{font-size:13px;color:var(--ink-soft)}
+
+/* ---------- әкімші панелі ---------- */
+#tchBody .adCard{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#tchBody .adCard h4{margin:0 0 8px;font-size:15px;color:var(--head)}
+#tchBody .adBars{display:flex;align-items:flex-end;gap:6px;height:120px}
+#tchBody .adBars>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+#tchBody .adBars i{display:block;width:100%;min-height:2px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--gold),var(--gold-deep))}
+#tchBody .adBars span{font-size:11px;color:var(--ink-soft)}
+#tchBody .adForm{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#tchBody .adForm input,#tchBody .adForm select{flex:1 1 180px;min-width:0}
+#tchBody .adAdd{margin-bottom:12px}#tchBody .adAdd summary{cursor:pointer;font-weight:700;color:var(--head)}
+#tchBody tr.adOff td{opacity:.55}
+#tchBody .btn.sm{padding:4px 10px;font-size:13px;margin-right:4px}
+#tchBody .adSel{margin-top:4px;font-size:13px;padding:4px 6px}

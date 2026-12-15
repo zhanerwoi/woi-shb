@@ -27,8 +27,11 @@ for (const p of list('pages')) out.push(`| \`src/${p}\` | ${PAGES[path.basename(
 out.push('| `src/index.html` | Бет үлгісі: head, мәзір (nav), терезелер, footer | ' + kb('index.html') + ' |', '');
 out.push('## Скрипттер (`src/js/`, `src/build.json`-дағы ретпен біріктіріледі)', '',
   'Үлкен скрипт — қалта (ішіндегі файлдар осы ретпен біріктіріледі), кішісі — бір файл.', '');
-for (const [name, parts] of Object.entries(cfg.bundles)) {
-  const desc = name.endsWith('-config') ? 'Сервер (Cloudflare Worker) мекенжайы' : name.endsWith('-ai-helper') ? 'AI көмекші терезесі' : firstComment(parts.find(p => p !== '@@BALIMG'));
+for (let [name, parts] of Object.entries(cfg.bundles)) {
+  let desc = name.endsWith('-config') ? 'Сервер (Cloudflare Worker) мекенжайы' : name.endsWith('-ai-helper') ? 'AI көмекші терезесі' : firstComment(parts.find(p => !p.startsWith('@@')));
+  const data = parts.filter(p => p.startsWith('@@DATA ')).map(p => p.split(' ')[1]), code = parts.filter(p => !p.startsWith('@@DATA '));
+  if (data.length) desc += ` Деректер: ${data.map(d => `\`src/${d}\` (${kb(d)}, сайтта керек кезде жүктеледі)`).join(', ')}.`;
+  parts = code;
   if (parts.length === 1) { out.push(`### \`src/${parts[0]}\` (${kb(parts[0])})`, '', desc.replace(/\|/g, '/'), ''); continue; }
   out.push(`### \`src/js/${name}/\``, '', '| Файл | Не бар | Көлемі |', '|---|---|---|');
   for (const p of parts) {
@@ -40,7 +43,7 @@ for (const [name, parts] of Object.entries(cfg.bundles)) {
 out.push('## Стильдер', '', '| Файл | Не бар | Көлемі |', '|---|---|---|');
 for (const p of list('styles')) out.push(`| \`src/${p}\` | ${firstComment(p).replace(/\|/g, '/')} | ${kb(p)} |`);
 out.push('', '## Құралдар', '',
-  '- `node scripts/build.mjs` — `src/`-тен `index.html` жинайды; `--check` — сәйкестігін тексереді.',
+  '- `node scripts/build.mjs` — `src/`-тен `index.html` пен `assets/` жинайды; `--check` — сәйкестігін тексереді; `--single <файл>` — бәрі бір HTML файлда (оффлайн).',
   '- `node scripts/test.mjs` — жиналған сайтты тексереді (скрипт қателері, бөлімдер, тақырыптар, есептердің жауаптары).',
   '- `node scripts/split.mjs <файл.html>` — бір үлкен HTML файлды қайтадан `src/`-ке бөледі (жаңа нұсқаны қабылдағанда).', '');
 fs.writeFileSync(path.join(ROOT, 'FILES.md'), out.join('\n'));
