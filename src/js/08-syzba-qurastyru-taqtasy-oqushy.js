@@ -27,7 +27,7 @@ window.woiFig=function(fig,pid,opt){
  let tab=free?'mine':(opt.tab||TAB);
  let D=(!mem&&load()[pid])||{o:[],n:1},hist=[],pend=[],drag=null,note='';
  const byId=id=>D.o.find(o=>o.id===id);
- if(!free)fig.insertAdjacentHTML('afterbegin','<div class="bdTabs"><button type="button" class="bkChip" data-tab="mine">✏️ Өз сызбам</button><button type="button" class="bkChip" data-tab="orig">🖼 Дайын сызба</button></div>');
+ if(!free)fig.insertAdjacentHTML('afterbegin','<div class="bdTabs"><button type="button" class="bkChip" data-tab="mine">✏️ Өз сызбам</button><button type="button" class="bkChip" data-tab="orig">🖼 Берілген сызба</button></div>');
  const mine=document.createElement('div');mine.className='bdMine';
  mine.innerHTML='<div class="bdBar">'+TOOLS.map(t=>`<button type="button" class="bkChip" data-tool="${t[0]}"><b>${t[1]}</b> ${t[2]}</button>`).join('')+'</div>'+
  '<div class="bdMsg" aria-live="polite"></div>'+
