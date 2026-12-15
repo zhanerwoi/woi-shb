@@ -231,7 +231,7 @@ function loadProblem(){
   hintLevel=0; answered=false; qCount++; tfSelected=null; mcSel=null;
   document.getElementById('trainerCounter').textContent=(sessionTopic?TOPIC_LABEL[sessionTopic]+' — ':'')+'Тапсырма '+qCount;
   document.getElementById('qText').textContent=currentProblem.q;
-  document.getElementById('qSvgWrap').innerHTML=`<svg viewBox="0 0 240 240">${currentProblem.svgf()}</svg>`;
+  {const w=document.getElementById('qSvgWrap');w.innerHTML=`<div class="bdFig"><div class="bdOrig"><svg viewBox="0 0 240 240">${currentProblem.svgf()}</svg></div></div>`;try{window.woiFig&&woiFig(w.firstElementChild,null,{tab:'orig'})}catch(e){}}
   document.getElementById('hintText').style.display='none';
   document.getElementById('hintText').textContent='';
   document.getElementById('hintToggle').style.display='block';

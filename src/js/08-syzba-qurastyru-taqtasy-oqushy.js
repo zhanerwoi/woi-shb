@@ -4,7 +4,7 @@
 const W=600,H=420,LET='ABCDEFGHKLMNOPQRSTUVWXYZ',SV='http://www.w3.org/2000/svg';
 const KEY=()=>typeof K==='function'?K('woi_boards'):'woi_boards';
 const E=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let TAB='mine',TOOL='move',GRID=true;
+let TAB='mine',TOOL='move',GRID=true,UID=0;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const TOOLS=[['move','↖','Жылжыту','Нүктені немесе жазуды сүйреп жылжыт'],['pt','•','Нүкте','Бос жерді бас — нүкте қойылады'],
 ['seg','╱','Кесінді','Екі нүктені бас (бос жерді бассаң, жаңа нүкте пайда болады)'],['line','⟷','Түзу','Түзу өтетін екі нүктені бас'],
@@ -16,18 +16,25 @@ const TOOLS=[['move','↖','Жылжыту','Нүктені немесе жаз�
 function load(){try{return JSON.parse(localStorage.getItem(KEY())||'{}')}catch(e){return{}}}
 function store(pid,D){const a=load();a[pid]=D;try{localStorage.setItem(KEY(),JSON.stringify(a))}catch(e){}try{if(typeof cloudPush==='function')cloudPush()}catch(e){}}
 
-window.woiFig=function(fig,pid){
- const orig=fig.querySelector('#bkOrig');if(!orig)return;
- let D=load()[pid]||{o:[],n:1},hist=[],pend=[],drag=null,note='';
+/* woiFig(fig, pid, opt)
+   fig  — сызба орны; ішінде #bkOrig немесе .bdOrig (дайын сызба) болса, екі қойынды шығады, болмаса тек бос тақта.
+   pid  — сызбаны сақтау кілті; null болса сызба тек осы бетте тұрады.
+   opt.tab — алғашқы қойынды ('mine' | 'orig'). Берілмесе, есептер қорының ортақ қойындысы қолданылады. */
+window.woiFig=function(fig,pid,opt){
+ if(!fig)return;opt=opt||{};
+ const orig=fig.querySelector('#bkOrig,.bdOrig'),free=!orig,mem=pid==null,gid='bdG'+(++UID);
+ if(fig.dataset.bd)return;fig.dataset.bd='1';
+ let tab=free?'mine':(opt.tab||TAB);
+ let D=(!mem&&load()[pid])||{o:[],n:1},hist=[],pend=[],drag=null,note='';
  const byId=id=>D.o.find(o=>o.id===id);
- fig.insertAdjacentHTML('afterbegin','<div class="bdTabs"><button type="button" class="bkChip" data-tab="mine">✏️ Өз сызбам</button><button type="button" class="bkChip" data-tab="orig">🖼 Дайын сызба</button></div>');
+ if(!free)fig.insertAdjacentHTML('afterbegin','<div class="bdTabs"><button type="button" class="bkChip" data-tab="mine">✏️ Өз сызбам</button><button type="button" class="bkChip" data-tab="orig">🖼 Дайын сызба</button></div>');
  const mine=document.createElement('div');mine.className='bdMine';
  mine.innerHTML='<div class="bdBar">'+TOOLS.map(t=>`<button type="button" class="bkChip" data-tool="${t[0]}"><b>${t[1]}</b> ${t[2]}</button>`).join('')+'</div>'+
- '<div class="bdMsg" id="bdMsg" aria-live="polite"></div>'+
+ '<div class="bdMsg" aria-live="polite"></div>'+
  `<svg class="bdSvg" viewBox="0 0 ${W} ${H}" xmlns="${SV}" role="img" aria-label="Сызба салу тақтасы"></svg>`+
  '<div class="bdBar"><button type="button" class="bkChip" data-act="undo">↶ Артқа</button><button type="button" class="bkChip" data-act="grid">▦ Тор</button><button type="button" class="bkChip" data-act="clr">Тазалау</button></div>';
  fig.appendChild(mine);
- const svg=mine.querySelector('svg'),msg=mine.querySelector('#bdMsg');
+ const svg=mine.querySelector('svg'),msg=mine.querySelector('.bdMsg');
 
  /* ---------- геометрия ---------- */
  function P(o){if(!o)return null;if(!o.dep)return{x:o.x,y:o.y};const d=o.dep;
@@ -50,7 +57,7 @@ window.woiFig=function(fig,pid){
  const refs=o=>o.t==='p'?(o.dep?(o.dep.k==='int'?[o.dep.a,o.dep.b]:[o.dep.c,o.dep.p]):[]):o.t==='c'?[o.o,o.p]:o.t==='ang'?[o.a,o.v,o.c]:o.t==='s'||o.t==='l'?[o.a,o.b]:[];
  function remove(id){const ids=new Set([id]);let ch=true;while(ch){ch=false;D.o.forEach(o=>{if(!ids.has(o.id)&&refs(o).some(r=>ids.has(r))){ids.add(o.id);ch=true}})}D.o=D.o.filter(o=>!ids.has(o.id))}
  const snap=()=>{hist.push(JSON.stringify(D));if(hist.length>60)hist.shift()};
- const save=()=>store(pid,D);
+ const save=()=>{if(!mem)store(pid,D)};
  const add=o=>{o.id=D.n++;D.o.push(o);return o.id};
  const nextName=()=>{const u=new Set(D.o.filter(o=>o.t==='p').map(o=>o.n));for(const c of LET)if(!u.has(c))return c;for(let i=1;;i++)for(const c of LET)if(!u.has(c+i))return c+i};
  const xy=e=>{const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
@@ -64,8 +71,8 @@ window.woiFig=function(fig,pid){
 
  /* ---------- сызу ---------- */
  function draw(){
-  let s='<defs><pattern id="bdG'+pid+'" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--line)"/></pattern></defs>';
-  s+=`<rect width="${W}" height="${H}" fill="var(--panel)"/>`+(GRID?`<rect width="${W}" height="${H}" fill="url(#bdG${pid})"/>`:'');
+  let s='<defs><pattern id="'+gid+'" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--line)"/></pattern></defs>';
+  s+=`<rect width="${W}" height="${H}" fill="var(--panel)"/>`+(GRID?`<rect width="${W}" height="${H}" fill="url(#${gid})"/>`:'');
   D.o.forEach(o=>{const m=prim(o);if(!m)return;
    if(m.k==='c')s+=`<circle cx="${m.x}" cy="${m.y}" r="${m.r}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
    else if(m.k==='s')s+=`<line x1="${m.a.x}" y1="${m.a.y}" x2="${m.b.x}" y2="${m.b.y}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`;
@@ -117,8 +124,8 @@ window.woiFig=function(fig,pid){
   else if(b.dataset.act==='undo'){if(hist.length){D=JSON.parse(hist.pop());pend=[];save();draw()}}
   else if(b.dataset.act==='grid'){GRID=!GRID;draw()}
   else if(b.dataset.act==='clr'){if(D.o.length&&confirm('Бүкіл сызбаны тазалау керек пе?')){snap();D={o:[],n:1};pend=[];save();draw()}}});
- fig.querySelector('.bdTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){TAB=b.dataset.tab;show()}});
- function show(){fig.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TAB));orig.style.display=TAB==='orig'?'flex':'none';mine.style.display=TAB==='mine'?'block':'none';if(TAB==='mine')draw()}
+ if(!free)fig.querySelector('.bdTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;if(!opt.tab)TAB=tab;show()}});
+ function show(){fig.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));if(orig)orig.style.display=tab==='orig'?'flex':'none';mine.style.display=tab==='mine'?'block':'none';if(tab==='mine')draw()}
  show();
 };
 })();
