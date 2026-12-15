@@ -1,0 +1,1 @@
+window.WOI_AI_ENDPOINT='https://crimson-rice-261a.zhanerwoi.workers.dev';

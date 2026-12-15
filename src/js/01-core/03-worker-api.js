@@ -1,0 +1,7 @@
+/* ---------- Worker API ---------- */
+function clsEP(){return String(window.WOI_AI_ENDPOINT||'').replace(/\/$/,'')}
+const CLS_ERR={no_ep:'Сервер қосылмаған',bad_login:'Логин немесе құпиясөз қате',locked:'Тым көп қате әрекет. Кейінірек қайталаңыз',bad_key:'Мұғалім кілті қате',bad_input:'Деректі тексеріңіз (құпиясөз кемінде 6 таңба, логин — латын әріптері мен сандар)',login_taken:'Бұл логин бос емес',not_teacher:'Бұл мұғалім аккаунты емес',no_class:'Сынып табылмады',no_student:'Оқушы табылмады',class_full:'Сынып толы',bad_session:'Сессия аяқталды. Қайта кіріңіз',too_big:'Деректер тым үлкен','403':'Рұқсат жоқ (сайт мекенжайы ALLOWED_ORIGIN-ге сәйкес емес)',server:'Сервер қатесі',not_found:'Сервер ескі нұсқада: Cloudflare Worker-ге woi-worker-v6.js кодын қойып, Deploy басыңыз',net:'Серверге қосыла алмады: Worker мекенжайын және ALLOWED_ORIGIN (сайт мекенжайымен дәл бірдей болуы керек) тексеріңіз',no_db:'Worker-ге D1 базасы (DB binding) қосылмаған'};
+function clsMsg(e){return CLS_ERR[e&&e.code]||'Байланыс жоқ. Кейінірек қайталап көріңіз.'}
+async function clsApi(path,body){const ep=clsEP();if(!ep)throw{code:'no_ep'};let r;try{r=await fetch(ep+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){throw{code:'net'}}let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw{code:d.error||String(r.status)};return d}
+// оқушының сессиясы жарамсыз болса — қонақ режиміне ораламыз
+function clsFail(e){if(e&&e.code==='bad_session'&&PROFILE){authSet(null);profAfter();profOpen('Сессия аяқталды. Қайта кіріңіз.')}}

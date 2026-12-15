@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:wght@600;700;800&display=swap" rel="stylesheet">
+<title>WOI — Геометрия</title>
+<style>@@INCLUDE styles/01-main.css@@</style>
+<style id="wardrobeCss">
+/* ===== Гардероб ===== */
+.navrow>*{flex-shrink:0}.navrow .navbtn{padding:8px 10px}
+.coinpill{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:3px 12px 3px 4px;border-radius:999px;font:700 14px 'Manrope',sans-serif;cursor:pointer;white-space:nowrap;flex:0 0 auto;transition:.15s}
+.coinpill:hover{background:var(--brand-soft);border-color:var(--brand)}
+.cpAv{width:30px;height:30px;border-radius:50%;background:#efeaff;overflow:hidden;display:inline-flex}.cpAv svg{width:100%;height:100%}
+#coinToast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:950;display:flex;align-items:center;gap:12px;background:var(--panel);color:var(--ink);border:1px solid var(--brand);box-shadow:0 10px 34px rgba(0,0,0,.35);padding:10px 18px;border-radius:999px;font-size:14px;transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 24px)}
+#coinToast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#coinToast b{font-size:18px;color:var(--brand)}#coinToast span{color:var(--ink-soft)}#coinToast a{color:var(--brand);font-weight:700;text-decoration:none;white-space:nowrap}
+@media(max-width:560px){#coinToast span{display:none}}
+#wardrobe .wrTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wrCoins{display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);border:1px solid var(--line);padding:8px 18px;border-radius:999px;font-weight:800;font-size:20px}
+.wrInfo{margin:8px 0 0;font-size:14px;max-width:80ch}.wrInfo b{color:var(--ink)}
+.wrGrid{display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:22px 28px;align-items:start;margin-top:18px}
+.wrLeft{position:sticky;top:76px}
+.wrStage{position:relative}
+.wrAv{width:fit-content;margin-inline:auto;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--panel);display:flex;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.wrSvg{display:block;height:min(58vh,500px);width:auto;aspect-ratio:240/400;max-width:100%}
+.wrBuy{display:none;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--brand-soft);border:1px solid var(--brand);animation:pop .25s}
+.wrBuy.on{display:block}.wrBuyT{font-size:14px}.wrBuyN{font-size:13px;color:var(--ink-soft);margin-top:4px}.wrBuyB{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wrBuyB .btn{padding:9px 16px;font-size:14px}
+.wrMeta{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+#wrName{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px 'Manrope',sans-serif}
+.wrRank{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)}.wrRank b{color:var(--ink)}
+.wrBtns{display:flex;gap:8px;flex-wrap:wrap}.wrBtns .btn{padding:9px 14px;font-size:13.5px}
+.wrTabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:thin}
+.wrTab{flex:0 0 auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);padding:9px 14px;border-radius:999px;font:600 14px 'Manrope',sans-serif;cursor:pointer;white-space:nowrap;transition:.15s}
+.wrTab:hover{background:var(--brand-soft);color:var(--ink)}.wrTab.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.wrH{margin:18px 0 8px;font:700 13px 'Manrope',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}.wrH:first-child{margin-top:4px}
+.wrSub{margin:12px 0 6px;font-size:13px;color:var(--ink-soft)}
+.wrRow{display:flex;gap:10px;flex-wrap:wrap}
+.wrBig{flex:1 1 130px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:12px;border-radius:14px;font:700 15px 'Manrope',sans-serif;cursor:pointer;transition:.15s}
+.wrBig:hover{border-color:var(--brand)}.wrBig.on{border-color:var(--brand);background:var(--brand-soft)}
+.wrSws{display:flex;gap:8px;flex-wrap:wrap}
+.wrSw{position:relative;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--c);cursor:pointer;padding:0;transition:transform .15s;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
+.wrSw:hover{transform:scale(1.12)}.wrSw.on{outline:3px solid var(--brand);outline-offset:2px}.wrSw.sel{outline:3px dashed var(--brand2);outline-offset:2px}
+.wrSw.lock{filter:saturate(.75)}.wrSw i{position:absolute;right:-6px;bottom:-6px;font-style:normal;font-size:13px;background:var(--panel);border-radius:50%;width:18px;height:18px;line-height:18px;border:1px solid var(--line)}
+.wrOpts,.wrItems{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.wrOpt,.wrItem{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 6px 9px;border-radius:16px;cursor:pointer;font-family:'Manrope',sans-serif;transition:transform .15s,border-color .15s,box-shadow .15s;text-align:center;min-width:0}
+.wrOpt:hover,.wrItem:hover{transform:translateY(-2px);border-color:var(--brand);box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.wrOpt.on,.wrItem.on{border-color:var(--brand);background:var(--brand-soft)}.wrItem.sel{border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 40%,transparent)}
+.wrOpt small{font-size:12px;color:var(--ink-soft)}.wrItem b{font-size:13px;line-height:1.2;word-break:break-word}.wrItem em{font-style:normal;font-size:11px;color:var(--ink-soft)}
+.wrTh{width:100%;height:96px;border-radius:11px;background:#e7e1fb;display:flex;align-items:center;justify-content:center;overflow:hidden}.wrTh svg{width:100%;height:100%;display:block}
+.wrThS{height:58px}.wrNone{font-size:34px}
+.wrItem.lock .wrTh svg{filter:saturate(.8)}
+.wrSt{font-size:12.5px;font-weight:700;color:var(--ink-soft);padding:2px 10px;border-radius:999px;background:var(--panel2)}.wrSt.on{background:var(--good);color:#fff}
+.wrSt.p{background:color-mix(in srgb,#f0b93a 28%,transparent);color:var(--ink)}.wrSt.p.ok{background:#f0b93a;color:#2a1a00}
+.wrNote{margin-top:12px;font-size:13px;color:var(--ink-soft)}
+.paCard{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:18px}
+.paAv{width:64px;height:64px;border-radius:50%;background:#efeaff;overflow:hidden;flex:none}.paAv svg{width:100%;height:100%}
+.paTx{flex:1;min-width:160px;display:flex;flex-direction:column;gap:2px}.paTx span{font-size:13px;color:var(--ink-soft)}
+@media(max-width:820px){
+ .wrGrid{display:block;margin-top:12px}.wrLeft{display:contents}
+ .wrStage{position:sticky;top:62px;z-index:20;background:var(--bg);padding:6px 0 8px;margin:0 -4px}
+ .wrSvg{height:min(34vh,300px)}.wrAv{box-shadow:none}
+ .wrBuy{margin-top:6px;padding:9px 12px}.wrMeta{margin:10px 0 14px}
+ .wrOpts,.wrItems{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.wrTh{height:84px}.wrThS{height:50px}
+ .wrCoins{font-size:17px;padding:6px 14px}
+}
+@media(prefers-reduced-motion:reduce){.wrOpt,.wrItem,.wrSw,#coinToast{transition:none}.wrBuy{animation:none}}
+
+.wrThE{height:84px}.wrEmo{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+
+/* ===== WOI-coin, күндік тапсырмалар, достар ===== */
+.woic{width:1.15em;height:1.15em;vertical-align:-.22em;flex:none;display:inline-block}
+.wrCoins .wrCI{display:inline-flex;font-size:26px}.wrCoins small{font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.04em}
+.coinpill{position:relative}.coinpill .woic{font-size:15px}
+.coinpill.has::after{content:'';position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:#ff4d6d;border:2px solid var(--bg);animation:glow 1.6s infinite}
+.wrDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wrDay{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font-size:12px;text-align:center}
+.wrDay small{color:var(--ink-soft);font-size:11px}.wrDay b{display:flex;align-items:center;gap:3px;font-size:13px}
+.wrDay.done{background:var(--brand-soft);border-color:var(--good)}.wrDay.done i{position:absolute;top:-7px;right:-5px;font-style:normal;background:var(--good);color:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;font-size:11px}
+.wrDay.today{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 30%,transparent)}.wrDay.big{background:color-mix(in srgb,#ffc531 18%,var(--panel))}
+.wrLeft2{font:600 12px 'Manrope',sans-serif;text-transform:none;letter-spacing:0;color:var(--ink-soft);margin-left:8px}
+.wrQs{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.wrQ{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.wrQ.ok{border-color:var(--good)}
+.wrQt{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-size:14.5px}.wrQt b{line-height:1.3}
+.wrRw{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:800;color:var(--ink);background:color-mix(in srgb,#f0b93a 26%,transparent);padding:3px 10px;border-radius:999px;font-size:13px}
+.wrBar{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden}.wrBar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .4s}
+.wrQb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.wrQb small{color:var(--ink-soft)}.wrQb .btn{padding:8px 16px;font-size:13.5px}
+.wrLinkBox{display:flex;gap:8px;flex-wrap:wrap}.wrLinkBox input{flex:1 1 220px;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px 'Manrope',sans-serif}
+.wrLinkBox .btn,.wrRow .btn{padding:10px 18px;font-size:14px}
+.wrCode{margin:8px 0 2px;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px dashed var(--brand);font:800 20px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-align:center;word-break:break-all}
+.wrMsg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--brand-soft);border:1px solid var(--brand);font-size:14px}
+@media(max-width:560px){.wrDays{gap:4px}.wrDay{font-size:11px}.wrDay b{font-size:12px;flex-direction:column;gap:0}.wrQt{flex-direction:column}}
+.thP{margin:0 0 12px;line-height:1.75}.thH{font-size:19px;margin:22px 0 10px}
+.thBox{border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:12px 16px;margin:0 0 14px;background:var(--panel);line-height:1.7}
+.thBox .thK{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-bottom:4px}
+.thBox.th{border-left-color:var(--brand2,var(--brand))}.thBox.nb{border-left-style:dashed}
+.thL{padding-left:22px;line-height:1.75;margin:0 0 14px}.thL li{margin:3px 0}
+.thPf{display:block;margin:0 0 14px}.thPf ol{margin:10px 0 0;padding-left:22px;line-height:1.75}.thPf li{margin:4px 0}
+.thTb{overflow-x:auto;margin:0 0 14px}.thTb table{border-collapse:collapse;width:100%;font-size:14px}.thTb th,.thTb td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.thTb th{color:var(--ink-soft);font-size:12.5px;font-weight:700}
+</style>
+<style>@@INCLUDE styles/02-dpn.css@@</style></head>
+<body>
+<div class="bgfx" aria-hidden="true"><svg class="a" viewBox="0 0 400 400"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140" stroke-dasharray="3 7"/><circle cx="200" cy="200" r="90"/><path d="M200 10 L355 290 L45 290Z"/><path d="M10 200H390M200 10V390"/></svg><svg class="b" viewBox="0 0 400 400"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="50" stroke-dasharray="2 6"/><path d="M60 66L340 334M340 66L60 334"/></svg></div>
+
+<nav>
+  <div class="navrow">
+    <span class="brand">WOI</span>
+    <button class="navbtn" data-sec="home">Басты бет</button>
+    <button class="navbtn" data-sec="topics">Тақырыптар</button>
+    <button class="navbtn" data-sec="bank">Жаттығу</button>
+    <button class="navbtn" data-sec="progress">Прогресс</button>
+    <button class="navbtn" data-sec="wardrobe">Гардероб</button>
+    <button class="navbtn" data-sec="contact">Байланыс</button>
+    <span class="navspacer"></span>
+    <button class="coinpill" id="coinPill" type="button" title="Гардероб: WOI-coin және персонаж" aria-label="Гардероб"><span class="cpAv" id="cpAv"></span><b id="cpN">0</b><svg class="woic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#ffc531" stroke="#b9801a" stroke-width="1.5"/><circle cx="12" cy="12" r="7.8" fill="none" stroke="#e39b1f" stroke-width="1"/><path d="M7.6 8.6 L9.6 15.4 L12 10.8 L14.4 15.4 L16.4 8.6" fill="none" stroke="#8a5a00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="streakpill" id="streakPill">0</span>
+    <button class="btn ghost" id="profBtn" style="padding:6px 12px" onclick="profOpen()">Кіру</button>
+    <button class="btn ghost" id="tchBtn" style="padding:6px 12px;display:none" onclick="tchOpen()">Мұғалім</button>
+    <button class="iconbtn" id="lessonBtn" title="Сабақ режимі">🎓</button>
+    <button class="iconbtn" id="sfxBtn" title="Дыбыс">🔊</button><button class="iconbtn" id="palBtn" title="Түс палитрасы" aria-label="Түс палитрасы">🎨</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+@@INCLUDE pages/home.html@@
+
+<!-- THEORY -->
+<!-- PROPERTIES -->
+<!-- PROOFS -->
+<!-- TRAINER -->
+@@INCLUDE pages/topics.html@@
+@@INCLUDE pages/contact.html@@
+@@INCLUDE pages/bank.html@@
+@@INCLUDE pages/trainer.html@@
+
+<!-- PROGRESS -->
+@@INCLUDE pages/progress.html@@
+
+<!-- WARDROBE -->
+@@INCLUDE pages/wardrobe.html@@
+
+<div id="lessonBar"><b id="tmr" style="font-size:22px">05:00</b><button class="btn ghost" style="padding:6px 12px" id="tmrBtn" onclick="tmrToggle()">▶</button><button class="btn ghost" style="padding:6px 12px" onclick="tmrSet()">⏱</button><button class="btn ghost" style="padding:6px 12px" onclick="rndTask()">Есеп</button>
+<span>A: <b id="sa">0</b> <button class="iconbtn" onclick="sc('a',1)">+</button> <button class="iconbtn" onclick="sc('a',-1)">−</button></span><span>B: <b id="sb">0</b> <button class="iconbtn" onclick="sc('b',1)">+</button> <button class="iconbtn" onclick="sc('b',-1)">−</button></span></div>
+<div class="modal" id="profModal" onclick="if(event.target===this)profClose()"><div class="mbox" id="profBody"></div></div>
+<style>@@INCLUDE styles/03-tchbody.css@@</style>
+<div class="modal" id="tchModal" onclick="if(event.target===this)tchClose()"><div class="mbox" id="tchBody" style="max-width:860px"></div></div>
+<footer>WOI — Геометрия · Байланыс: +7 707 715 8770 · zhanerwoi@gmail.com</footer>
+
+<script>@@BUNDLE 01-core@@</script>
+<script>@@BUNDLE 02-negizgi-ugymdar-interaktiv-vid@@</script>
+<script>@@BUNDLE 03-5-synyp-bastapqy-geometriya@@</script>
+<script>@@BUNDLE 04-5-synyp-trenazher-esepteri@@</script>
+<script>@@BUNDLE 05-6-synyp-masshtab-koordinatalar@@</script>
+<style>@@INCLUDE styles/04-aibtn.css@@</style>
+<script>@@BUNDLE 06-config@@</script>
+<button id="aiBtn" type="button" aria-expanded="false" aria-controls="aiBox">AI көмекші</button>
+<div id="aiBox" role="dialog" aria-label="AI көмекші"><div id="aiHd"><span>Шеңбер геометриясы көмекшісі</span><button type="button" id="aiX" aria-label="Жабу">×</button></div><div id="aiMsgs" aria-live="polite"></div><div id="aiNote">AI қателесуі мүмкін. Дұрыс жауапты «Жауапты тексеру» түймесі береді.</div><form id="aiForm"><input id="aiIn" autocomplete="off" placeholder="Сұрағыңды жаз" maxlength="600"><button id="aiSend">Жіберу</button></form></div>
+<script>@@BUNDLE 07-ai-helper@@</script>
+<script>@@BUNDLE 08-syzba-qurastyru-taqtasy-oqushy@@</script>
+<script>@@BUNDLE 09-woi-garderob-personazh-moneta@@</script>
+<script>@@BUNDLE 10-stereometriya-qosymsha-interak@@</script>
+<script>@@BUNDLE 11-3d-kopzhaqtar-ainaldyrylatyn-i@@</script>
+<script>@@BUNDLE 12-3d-ainalu-deneleri-deneler-kom@@</script>
+<script>@@BUNDLE 13-stereometriya-esepterine-taqyr@@</script>
+
+<script>@@BUNDLE 14-woi-3d-stereometriya-atlasy-qo@@</script>
+<script>@@BUNDLE 15-learn-practice-analytics-traek@@</script>
+
+<script>@@BUNDLE 16-til-auystyrgysh-qaz-rus-eng@@</script>
+
+<script>@@BUNDLE 17-teoriyanyn-oryssha-agylshynsha@@</script>
+
+</body>
+</html>

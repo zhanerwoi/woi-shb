@@ -1,0 +1,2 @@
+
+/* MODULE MAP: PROFILE+CLOUD · THEME · NAV · SVG ENGINE (makeDraggable/mountInteractive) · THEORY DATA · TASK BANK (N, addT) · TOPICS (tpOpen, proofView) · FEATURES (FX, Badges, ErrQ, WOI_TEST) · TRAINER ENGINE · PROGRESS · TEACHER MODE */

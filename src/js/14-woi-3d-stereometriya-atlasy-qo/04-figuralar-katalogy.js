@@ -1,0 +1,63 @@
+/* ---------- фигуралар каталогы ---------- */
+const bx=(a,b,c,cube)=>{const x=a/2,z=b/2,y=c/2,V={A:[-x,-y,z],B:[x,-y,z],C:[x,-y,-z],D:[-x,-y,-z],A1:[-x,y,z],B1:[x,y,z],C1:[x,y,-z],D1:[-x,y,-z]},d1=Math.hypot(a,b),d=Math.hypot(a,b,c);
+ return{kind:'poly',V,F:[['A','B','C','D'],['A1','B1','C1','D1'],['A','B','B1','A1'],['B','C','C1','B1'],['C','D','D1','C1'],['D','A','A1','D1']],
+ X:[{t:'s',g:'h',a:'A',b:'A1',l:cube?'a':'c',v:q=>q.f('A','B','B1','A1')||q.f('D','A','A1','D1')},
+  {t:'s',g:'d',a:'A',b:'C1',l:'d'},{t:'s',g:'d',a:'A',b:'C',l:'d1',v:q=>q.f('A','B','C','D')},
+  {t:'ang',at:'A',u:'C1',v:'C',l:'φ',dep:['d']},{t:'ra',at:'C',u:'A',v:'C1',dep:['d']}],
+ info:cube?`<b>Куб ABCDA₁B₁C₁D₁</b>: барлық жағы — тең квадрат, барлық қыры a-ға тең.<br>Табан диагоналі d₁ = a√2 = <b>${F(d1)}</b>; куб диагоналі d = a√3 = <b>${F(d)}</b>; ∠C₁AC = φ, tg φ = 1/√2, φ ≈ <b>${F(Math.atan2(c,d1)/D2R)}°</b>.<br>S = 6a² = <b>${F(6*a*a)}</b>; V = a³ = <b>${F(a*a*a)}</b>. △ACC₁: ∠C = 90°.`
+ :`<b>Тікбұрышты параллелепипед ABCDA₁B₁C₁D₁</b>: өлшемдері a = ${F(a)}, b = ${F(b)}, c = ${F(c)}; барлық жағы — тіктөртбұрыш.<br>Табан диагоналі d₁ = √(a² + b²) = <b>${F(d1)}</b>; дене диагоналі d = √(a² + b² + c²) = <b>${F(d)}</b>; ∠C₁AC = φ, sin φ = c/d, φ ≈ <b>${F(Math.asin(c/d)/D2R)}°</b>.<br>V = abc = <b>${F(a*b*c)}</b>; S = 2(ab + bc + ac) = <b>${F(2*(a*b+b*c+a*c))}</b>. △ACC₁: ∠C = 90°.`}};
+const CAT={
+tpr:{s:'Үшбұрышты призма',P:[['h','Биіктік h',1,5,.5,3]],on:'hid h d ang lab',G:'hid h d ang lab',gl:{d:'Бүйір жақ диагоналі'},build:p=>{const h=p.h,V={A:[-2,0,1],B:[2,0,1],C:[0,0,-2],A1:[-2,h,1],B1:[2,h,1],C1:[0,h,-2]},P=4+2*Math.hypot(2,3);
+ return{kind:'poly',V,F:[['A','B','C'],['A1','B1','C1'],['A','B','B1','A1'],['B','C','C1','B1'],['C','A','A1','C1']],
+ X:[{t:'s',g:'h',a:'A',b:'A1',l:'h',v:q=>q.f('A','B','B1','A1')||q.f('C','A','A1','C1')},{t:'s',g:'d',a:'A',b:'B1',l:'d',v:q=>q.f('A','B','B1','A1')},
+  {t:'ang',at:'A',u:'B1',v:'B',l:'α',dep:['d']},{t:'ra',at:'A',u:'A1',v:'B',dep:['h']}],
+ info:`<b>Тік үшбұрышты призма ABCA₁B₁C₁</b>: табандары тең ABC және A₁B₁C₁ үшбұрыштары, бүйір қырлары табан жазықтығына перпендикуляр (AA₁ ⟂ (ABC)), сондықтан бүйір жақтары — тіктөртбұрыш.<br>h = AA₁ = <b>${F(h)}</b>; V = S·h = 6·${F(h)} = <b>${F(6*h)}</b>; S<sub>бүйір</sub> = P·h = <b>${F(P*h)}</b>; d = AB₁ = √(AB² + h²) = <b>${F(Math.hypot(4,h))}</b>; ∠B₁AB = α ≈ <b>${F(Math.atan2(h,4)/D2R)}°</b>.`}}},
+oqp:{s:'Көлбеу призма',P:[['h','Биіктік h',1,5,.5,3],['k','Ығысу k',.5,3,.5,1.5]],on:'hid h r ap ang lab',G:'hid h ap r ang lab',gl:{ap:'Бүйір қыры',r:'Проекция'},build:p=>{const h=p.h,k=p.k,s=[.6*k,0,.8*k],bs={A:[-1.5,0,1],B:[1.5,0,1],C:[1.5,0,-1],D:[-1.5,0,-1]},V={};
+ for(const n in bs){V[n]=bs[n];V[n+'1']=add(add(bs[n],s),[0,h,0])}
+ const H=add(bs.A,s);V.H=H;const x0=-2.4,x1=Math.max(2.4,H[0]+.8),z0=-1.6,z1=H[2]+.8;V.Q1=[x0,0,z0];V.Q2=[x1,0,z0];V.Q3=[x1,0,z1];V.Q4=[x0,0,z1];
+ return{kind:'poly',V,F:[['A','B','C','D'],['A1','B1','C1','D1'],['A','B','B1','A1'],['B','C','C1','B1'],['C','D','D1','C1'],['D','A','A1','D1']],aux:{H:['h','r']},
+ X:[{t:'pl',g:'r',n:['Q1','Q2','Q3','Q4']},{t:'s',g:'r',a:'A',b:'H',l:'',v:()=>1},{t:'s',g:'h',a:'A1',b:'H',l:'h',v:()=>1},
+  {t:'s',g:'ap',a:'A',b:'A1',l:'l',v:q=>q.f('A','B','B1','A1')||q.f('D','A','A1','D1')},{t:'ang',at:'A',u:'A1',v:'H',l:'φ',dep:['r']},{t:'ra',at:'H',u:'A1',v:'A',dep:['h','r']}],
+ info:`<b>Көлбеу төртбұрышты призма</b> (табаны — тіктөртбұрыш 3×2, бүйір қырлары табанға көлбеу).<br>Биіктік A₁H ⟂ табан жазықтығы, H — A₁ нүктесінің проекциясы, AH — бүйір қырының проекциясы. h = A₁H = <b>${F(h)}</b>; AH = k = <b>${F(k)}</b>; бүйір қыры l = AA₁ = √(h² + k²) = <b>${F(Math.hypot(h,k))}</b>; φ = ∠A₁AH ≈ <b>${F(Math.atan2(h,k)/D2R)}°</b>.<br>V = S<sub>табан</sub>·h = 6·${F(h)} = <b>${F(6*h)}</b> (көлем биіктікке тәуелді, бүйір қырына емес).`}}},
+rpr:{s:'Дұрыс призма',P:[['n','Табан қабырғаларының саны n',3,8,1,5],['h','Биіктік h',1,5,.5,3]],on:'hid h d r ang lab',G:'hid h d r ang lab',gl:{d:'Бүйір жақ диагоналі',r:'Табан радиусы'},build:p=>{const n=p.n,h=p.h,R=2,V={O:[0,0,0],O1:[0,h,0]},bn=[],tn=[];
+ for(let i=0;i<n;i++){const f=(225+360*i/n)*D2R,x=R*Math.cos(f),z=-R*Math.sin(f);V[LT[i]]=[x,0,z];V[LT[i]+'1']=[x,h,z];bn.push(LT[i]);tn.push(LT[i]+'1')}
+ const Fs=[bn,tn];for(let i=0;i<n;i++){const a=LT[i],b=LT[(i+1)%n];Fs.push([a,b,b+'1',a+'1'])}
+ const a=2*R*Math.sin(Math.PI/n),S=n*R*R*Math.sin(2*Math.PI/n)/2,X=[{t:'s',g:'h',a:'O',b:'O1',l:'h'},{t:'s',g:'r',a:'O',b:'A',l:'R',v:q=>q.f(...bn)},{t:'s',g:'d',a:'A',b:'B1',l:'d',v:q=>q.f('A','B','B1','A1')},
+  {t:'ang',at:'A',u:'B1',v:'B',l:'α',dep:['d']},{t:'ra',at:'O',u:'O1',v:'A',dep:['h','r']}];
+ if(n>=4)X.push({t:'s',g:'d',a:'A',b:'C',l:'',v:q=>q.f(...bn)});
+ return{kind:'poly',V,F:Fs,X,aux:{O:['h','r'],O1:['h']},
+ info:`<b>Дұрыс ${n}-бұрышты призма</b>: бүйір қырлары табанға перпендикуляр, табаны — дұрыс ${n}-бұрыш (центрі O, O₁), OO₁ — биіктік және ось.<br>Табан қабырғасы a = 2R·sin(π/${n}) = <b>${F(a)}</b> (R = 2); h = OO₁ = <b>${F(h)}</b>; S<sub>табан</sub> = ${n}R²·sin(2π/${n})/2 = <b>${F(S)}</b>; V = S·h = <b>${F(S*h)}</b>; S<sub>бүйір</sub> = ${n}·a·h = <b>${F(n*a*h)}</b>; d = AB₁ = √(a² + h²) = <b>${F(Math.hypot(a,h))}</b>.`}}},
+tpy:{s:'Үшбұрышты пирамида',P:[['h','Биіктік h',1,5,.5,3]],on:'hid h r ang lab',G:'hid h ap r ang lab',gl:{ap:'Бүйір қыры SA',r:'Проекция AO'},build:p=>{const h=p.h,A=[-2,0,1],B=[2.2,0,.6],C=[-.2,0,-2],O=mul(add(add(A,B),C),1/3),V={A,B,C,O,S:[O[0],h,O[2]]},S=tri(sub(B,A),sub(C,A));
+ return{kind:'poly',V,F:[['A','B','C'],['S','A','B'],['S','B','C'],['S','C','A']],aux:{O:['h','r']},
+ X:[{t:'s',g:'h',a:'S',b:'O',l:'h'},{t:'s',g:'r',a:'O',b:'A',l:'',v:q=>q.f('A','B','C')},{t:'s',g:'ap',a:'S',b:'A',l:'l',v:q=>q.f('S','A','B')||q.f('S','C','A')},
+  {t:'ang',at:'A',u:'S',v:'O',l:'β',dep:['r']},{t:'ra',at:'O',u:'S',v:'A',dep:['h','r']}],
+ info:`<b>Үшбұрышты пирамида SABC</b>: табаны — ABC үшбұрышы, төбесі S; Т = 4, Қ = 6, Ж = 4. SO — төбеден табанға түсірілген биіктік (SO ⟂ (ABC)), O — табанның ішіндегі нүкте.<br>h = SO = <b>${F(h)}</b>; S<sub>табан</sub> = <b>${F(S)}</b>; V = ⅓·S·h = <b>${F(S*h/3)}</b>; SA = √(SO² + AO²) = <b>${F(Math.hypot(h,len(sub(A,O))))}</b>; β = ∠SAO — бүйір қыры мен табан арасындағы бұрыш ≈ <b>${F(Math.atan2(h,len(sub(A,O)))/D2R)}°</b>.`}}},
+rpy:{s:'Дұрыс пирамида',P:[['n','Табан қабырғаларының саны n',3,8,1,4],['h','Биіктік h',1,5,.5,3]],on:'hid h ap r ang lab',G:'hid h d ap r ang lab',gl:{d:'Табан диагоналдары',ap:'Апофема SM',r:'Проекция OM'},build:p=>{const n=p.n,h=p.h,R=2,V={O:[0,0,0],S:[0,h,0]},bn=[];
+ for(let i=0;i<n;i++){const f=(225+360*i/n)*D2R;V[LT[i]]=[R*Math.cos(f),0,-R*Math.sin(f)];bn.push(LT[i])}
+ V.M=mid(V.A,V.B);const Fs=[bn];for(let i=0;i<n;i++)Fs.push(['S',LT[i],LT[(i+1)%n]]);
+ const X=[{t:'s',g:'h',a:'S',b:'O',l:'h'},{t:'s',g:'ap',a:'S',b:'M',l:'m',v:q=>q.f('S','A','B')},{t:'s',g:'r',a:'O',b:'M',l:'r',v:q=>q.f(...bn)},
+  {t:'ra',at:'O',u:'S',v:'M',dep:['h','r']},{t:'ra',at:'M',u:'O',v:'B',dep:['r']},{t:'ra',at:'M',u:'S',v:'B',dep:['ap']},{t:'ang',at:'M',u:'S',v:'O',l:'φ',dep:['ap','r']}];
+ if(n>=4)X.push({t:'s',g:'d',a:'A',b:'C',l:'',v:q=>q.f(...bn)},{t:'s',g:'d',a:'B',b:'D',l:'',v:q=>q.f(...bn)});
+ const a=2*R*Math.sin(Math.PI/n),r=R*Math.cos(Math.PI/n),m=Math.hypot(h,r),Sb=n*a*r/2;
+ return{kind:'poly',V,F:Fs,X,aux:{O:['h','r'],M:['ap','r']},
+ info:`<b>Дұрыс ${n}-бұрышты пирамида SABCD…</b>: табаны — дұрыс ${n}-бұрыш, SO — биіктік (O — табан центрі), бүйір қырлары тең, бүйір жақтары — тең теңбүйірлі үшбұрыштар. Т = ${n+1}, Қ = ${2*n}, Ж = ${n+1}.<br>Апофема SM — бүйір жақтың биіктігі (SM ⟂ AB), OM = r — табанға іштей сызылған шеңбер радиусы (OM ⟂ AB). SO ⟂ OM.<br>R = 2, a = <b>${F(a)}</b>, r = OM = <b>${F(r)}</b>, h = <b>${F(h)}</b>; m = SM = √(h² + r²) = <b>${F(m)}</b>; φ = ∠SMO — бүйір жақ пен табан арасындағы екіжақты бұрыш ≈ <b>${F(Math.atan2(h,r)/D2R)}°</b>.<br>S<sub>бүйір</sub> = ½·P·m = <b>${F(n*a*m/2)}</b>; V = ⅓·S·h = <b>${F(Sb*h/3)}</b>.`}}},
+epy:{s:'Қыры ⟂ пирамида',P:[['h','Биіктік h = SA',1,6,.5,3]],on:'hid h d ap ang lab',G:'hid h d ap ang lab',gl:{ap:'Бүйір қыры SC',d:'Табан диагоналдары'},build:p=>{const h=p.h,V={A:[-2,0,1],B:[2,0,1],C:[2,0,-1],D:[-2,0,-1],S:[-2,h,1]},ac=Math.hypot(4,2);
+ return{kind:'poly',V,F:[['A','B','C','D'],['S','A','B'],['S','B','C'],['S','C','D'],['S','D','A']],
+ X:[{t:'s',g:'h',a:'S',b:'A',l:'h',v:q=>q.f('S','A','B')||q.f('S','D','A')},{t:'s',g:'d',a:'A',b:'C',l:'d',v:q=>q.f('A','B','C','D')},{t:'s',g:'d',a:'B',b:'D',l:'',v:q=>q.f('A','B','C','D')},
+  {t:'s',g:'ap',a:'S',b:'C',l:'l',v:q=>q.f('S','B','C')||q.f('S','C','D')},{t:'ang',at:'C',u:'S',v:'A',l:'φ',dep:['d']},{t:'ra',at:'A',u:'S',v:'B',dep:['h']},{t:'ra',at:'A',u:'S',v:'D',dep:['h']}],
+ info:`<b>Төртбұрышты пирамида SABCD</b>: табаны — тіктөртбұрыш 4×2, бүйір қыры SA табан жазықтығына перпендикуляр (SA ⟂ AB, SA ⟂ AD), сондықтан SA — пирамиданың биіктігі.<br>h = SA = <b>${F(h)}</b>; AC = √(4² + 2²) = <b>${F(ac)}</b>; SC = √(SA² + AC²) = <b>${F(Math.hypot(h,ac))}</b>; φ = ∠SCA — SC қыры мен табан арасындағы бұрыш (AC — SC-нің проекциясы), φ ≈ <b>${F(Math.atan2(h,ac)/D2R)}°</b>.<br>V = ⅓·8·h = <b>${F(8*h/3)}</b>.`}}},
+tet:{s:'Тетраэдр',P:[['a','Қыры a',2,6,1,4]],on:'hid h ap r ang lab',G:'hid h ap r ang lab',gl:{ap:'Апофема DM',r:'Медиана CM'},build:p=>{const a=p.a,Rb=a/Math.sqrt(3),H=a*Math.sqrt(2/3),V={A:[-a/2,0,Rb/2],B:[a/2,0,Rb/2],C:[0,0,-Rb],D:[0,H,0],O:[0,0,0],M:[0,0,Rb/2]};
+ return{kind:'poly',V,F:[['A','B','C'],['A','B','D'],['B','C','D'],['C','A','D']],aux:{O:['h','r'],M:['ap','r']},
+ X:[{t:'s',g:'h',a:'D',b:'O',l:'h'},{t:'s',g:'ap',a:'D',b:'M',l:'m',v:q=>q.f('D','A','B')},{t:'s',g:'r',a:'C',b:'M',l:'',v:q=>q.f('A','B','C')},
+  {t:'ra',at:'O',u:'D',v:'M',dep:['h','r']},{t:'ra',at:'M',u:'D',v:'B',dep:['ap']},{t:'ang',at:'M',u:'D',v:'O',l:'φ',dep:['ap','r']}],
+ info:`<b>Дұрыс тетраэдр ABCD</b>: 4 жағы — тең қабырғалы үшбұрыш, барлық 6 қыры a = <b>${F(a)}</b>. Т = 4, Қ = 6, Ж = 4.<br>DO — биіктік (O — ABC үшбұрышының центрі, ол CM медианасын 2 : 1 бөледі): h = a√(2/3) = <b>${F(H)}</b>; DM — апофема = a√3/2 = <b>${F(a*Math.sqrt(3)/2)}</b>; OM = a√3/6 = <b>${F(a*Math.sqrt(3)/6)}</b>; cos φ = 1/3, φ = ∠DMO ≈ <b>70,53°</b>.<br>V = a³√2/12 = <b>${F(a**3*Math.sqrt(2)/12)}</b>; S = a²√3 = <b>${F(a*a*Math.sqrt(3))}</b>.`}}},
+frs:{s:'Қиық пирамида',P:[['a','Төменгі табан a',3,6,.5,4],['b','Жоғарғы табан b',1,5,.5,2],['h','Биіктік h',1,5,.5,3]],on:'hid h ap r ang lab',G:'hid h d ap r ang ext lab',gl:{ap:'Апофема MM₁',r:'Проекция',ext:'Пирамидаға дейін толықтыру'},build:p=>{const a=p.a,b=Math.min(p.b,a-1),h=p.h,H=h*a/(a-b),x=a/2,y=b/2,V={A:[-x,0,x],B:[x,0,x],C:[x,0,-x],D:[-x,0,-x],A1:[-y,h,y],B1:[y,h,y],C1:[y,h,-y],D1:[-y,h,-y],O:[0,0,0],O1:[0,h,0],M:[0,0,x],M1:[0,h,y],S:[0,H,0]},m=Math.hypot(h,(a-b)/2);
+ return{kind:'poly',hasExt:1,V,F:[['A','B','C','D'],['A1','B1','C1','D1'],['A','B','B1','A1'],['B','C','C1','B1'],['C','D','D1','C1'],['D','A','A1','D1']],aux:{O:['h','r'],O1:['h','r'],M:['ap','r'],M1:['ap','r'],S:['ext']},
+ X:[{t:'s',g:'ext',a:'A1',b:'S'},{t:'s',g:'ext',a:'B1',b:'S'},{t:'s',g:'ext',a:'C1',b:'S'},{t:'s',g:'ext',a:'D1',b:'S'},
+  {t:'s',g:'h',a:'O',b:'O1',l:'h'},{t:'s',g:'ap',a:'M',b:'M1',l:'m',v:q=>q.f('A','B','B1','A1')},{t:'s',g:'r',a:'O',b:'M',l:'',v:q=>q.f('A','B','C','D')},{t:'s',g:'r',a:'O1',b:'M1',l:'',v:q=>q.f('A1','B1','C1','D1')},
+  {t:'s',g:'d',a:'A',b:'C',l:'',v:q=>q.f('A','B','C','D')},{t:'s',g:'d',a:'A1',b:'C1',l:'',v:q=>q.f('A1','B1','C1','D1')},
+  {t:'ra',at:'O1',u:'O',v:'M1',dep:['h','r']},{t:'ra',at:'O',u:'O1',v:'M',dep:['h','r']},{t:'ang',at:'M',u:'M1',v:'O',l:'φ',dep:['ap','r']}],
+ info:`<b>Дұрыс төртбұрышты қиық пирамида ABCDA₁B₁C₁D₁</b>: табандары — параллель квадраттар (a = <b>${F(a)}</b>, b = <b>${F(b)}</b>), бүйір жақтары — тең теңбүйірлі трапециялар. Т = 8, Қ = 12, Ж = 6.<br>OO₁ = h = <b>${F(h)}</b> — табандар арасындағы биіктік; MM₁ = m — апофема (трапецияның биіктігі): m = √(h² + ((a − b)/2)²) = <b>${F(m)}</b>; OO₁M₁M — тік бұрышты трапеция.<br>V = h/3·(a² + ab + b²) = <b>${F(h/3*(a*a+a*b+b*b))}</b>; S<sub>бүйір</sub> = 2(a + b)·m = <b>${F(2*(a+b)*m)}</b>. Қырларды жалғасына дейін созсаң, олар S төбесінде қиылысады.`}}},
+cub:{s:'Куб',P:[['a','Қыры a',1,6,1,2]],on:'hid h d ang lab',G:'hid h d ang lab',gl:{h:'Қыры (биіктік)',d:'Диагональдар'},build:p=>bx(p.a,p.a,p.a,1)},
+cbd:{s:'Параллелепипед',P:[['a','a',1,6,1,4],['b','b',1,6,1,3],['c','c (биіктік)',1,6,1,2]],on:'hid h d ang lab',G:'hid h d ang lab',gl:{d:'Диагональдар'},build:p=>bx(p.a,p.b,p.c,0)}
+};

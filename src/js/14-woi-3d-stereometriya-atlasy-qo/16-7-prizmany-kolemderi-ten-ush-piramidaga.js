@@ -1,0 +1,13 @@
+/* ---------- 7. Призманы көлемдері тең үш пирамидаға бөлу ---------- */
+const wSplit={t:'Призма = 3 тең шамалы пирамида: V = ⅓·S·h қайдан шығады?',def:'Үшбұрышты призма ABCA₁B₁C₁ үш тетраэдрге бөлінеді: C₁ABC, C₁ABB₁ және C₁AA₁B₁. «Ажырату» жүгірткісімен бөліктерді алшақтатып қара, биіктікті өзгерт. Олардың көлемдері тең болғандықтан, әрқайсысы призма көлемінің үштен біріне тең.',mount(box,live){
+ const st=stage(box,{a:.4,b:.7,aria:'Призманы пирамидаларға бөлу'});let h=2.5,s=.6;
+ st.slider('Ажырату',0,1.5,.05,s,x=>{s=x;st.draw()});st.slider('Биіктік h',1,4,.5,h,x=>{h=x;st.draw();inf()});
+ const inf=()=>{const S=6;live.innerHTML=`Табан ABC: AB = 3, биіктігі 2,5 → S = <b>${F(3*2.5/2)}</b>; V<sub>призма</sub> = S·h = <b>${F(3.75*h)}</b>.<br><span style="color:var(--c-r)">■</span> C₁ABC: табаны ABC, биіктігі h (C₁ нүктесінен). <span style="color:var(--c-ap)">■</span> C₁AA₁B₁ = A-A₁B₁C₁: табаны A₁B₁C₁ = ABC, биіктігі h → бірінші екеуі тең.<br><span style="color:var(--c-d)">■</span> C₁ABB₁ және C₁AA₁B₁: төбесі ортақ C₁, ал табандары ABB₁ және AA₁B₁ — ABB₁A₁ параллелограмын диагональ бөлген тең үшбұрыштар → олар да тең.<br>Демек әр пирамида V = <b>${F(3.75*h/3)}</b> = ⅓·S·h. Кез келген пирамиданы үшбұрышты пирамидаларға бөлуге болатындықтан, V<sub>пирамида</sub> = ⅓·S<sub>табан</sub>·h.`};
+ st.draw=()=>{const A=[-1.5,0,1.25],B=[1.5,0,1.25],C=[0,0,-1.25],A1=[-1.5,h,1.25],B1=[1.5,h,1.25],C1=[0,h,-1.25],pc=mul([A,B,C,A1,B1,C1].reduce(add),1/6);
+  const TT=[[[A,B,C,C1],'var(--c-r)',['A','B','C','C₁']],[[A,B,B1,C1],'var(--c-d)',['A','B','B₁','C₁']],[[A,A1,B1,C1],'var(--c-ap)',['A','A₁','B₁','C₁']]];
+  let all=[],fs=[],lb=[];TT.forEach(([q,col,nm])=>{const tc=mul(q.reduce(add),.25),off=mul(nrm(sub(tc,pc)),s*1.6),Q=q.map(p=>add(p,off));all=all.concat(Q);[[0,1,2],[0,1,3],[0,2,3],[1,2,3]].forEach(f=>fs.push({p:f.map(i=>Q[i]),col}));Q.forEach((p,i)=>lb.push([p,nm[i],col]))});
+  const ctr=mul(all.reduce(add),1/all.length),R0=Math.max(...all.map(p=>len(sub(p,ctr))))*1.08,P=p=>st.pj(p,ctr,R0);
+  let o=fs.map(f=>{const q=f.p.map(P);return{q,z:(q[0][2]+q[1][2]+q[2][2])/3,col:f.col}}).sort((x,y)=>x.z-y.z).map(f=>`<polygon points="${polyStr(f.q)}" fill="${f.col}" fill-opacity=".28" stroke="${f.col}" stroke-width="2" stroke-linejoin="round"/>`).join('');
+  if(s<.05){const q=lb.filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i);q.forEach(([p,n])=>{const z=P(p),c=P(ctr),dx=z[0]-c[0],dy=z[1]-c[1],d=Math.hypot(dx,dy)||1;o+=`<text class="s3t" x="${(z[0]+dx/d*14).toFixed(1)}" y="${(z[1]+dy/d*14).toFixed(1)}" text-anchor="middle" dy=".35em" fill="var(--ink)">${n}</text>`})}
+  st.svg.innerHTML=o};
+ st.draw();inf()}};

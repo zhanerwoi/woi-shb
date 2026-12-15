@@ -1,0 +1,13 @@
+
+#aiBtn{position:fixed;right:20px;bottom:20px;z-index:900;display:none;background:var(--brand,#6d4bd8);color:var(--on-brand,#fff);border:0;border-radius:999px;padding:12px 20px;font:600 15px inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#aiBtn:focus-visible,#aiSend:focus-visible,#aiIn:focus-visible{outline:3px solid var(--brand2,#c6a45a);outline-offset:2px}
+#aiBox{position:fixed;right:20px;bottom:76px;z-index:901;width:min(380px,calc(100vw - 24px));height:min(520px,calc(100vh - 110px));display:none;flex-direction:column;background:var(--panel,#1c1530);color:var(--ink,#eee);border:1px solid var(--line,#444);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);overflow:hidden}
+#aiHd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line,#444);font-weight:700}
+#aiHd button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
+#aiMsgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5}
+.aiM{padding:8px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap;background:var(--panel2,#2a2145)}
+.aiU{align-self:flex-end;background:var(--brand,#6d4bd8);color:var(--on-brand,#fff)}
+#aiNote{padding:6px 12px;font-size:12px;color:var(--ink-soft,#aaa)}
+#aiForm{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line,#444)}
+#aiIn{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#444);background:var(--bg,#120d22);color:inherit;font-size:14px}
+#aiSend{padding:0 14px;border:0;border-radius:10px;background:var(--brand,#6d4bd8);color:var(--on-brand,#fff);cursor:pointer;font-weight:600}
