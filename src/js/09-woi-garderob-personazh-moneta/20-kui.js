@@ -1,0 +1,15 @@
+/* ---------- күй ---------- */
+const defG=()=>({v:2,coins:20,earned:0,dia:0,diaE:0,name:'',ap:{g:'g',skin:0,face:'round',eyes:'sleepy',eyeC:3,brow:'soft',nose:'dot',mouth:'smile',emo:'neutral',lipC:0,blush:1,frk:0,hairC:'violet'},own:{},col:{},daily:{d:'',p:{},c:{},rd:[]},ci:{last:'',n:0},ref:{code:'',used:[],from:'',fid:''},worn:{hair:'sidebob',top:'blouse',bot:'hskirt',shoes:'kneeloaf',hat:'',acc:{neck:'choker2'},bg:'room'}});
+const ALPH='ABCDEFGHJKMNPQRSTUVWXYZ23456789',rcode=(n)=>Array.from({length:n||6},()=>ALPH[Math.random()*ALPH.length|0]).join('');
+const fnv=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const chk=(code,fid)=>fnv(code+'|'+fid+'|woi-coin').toString(36).toUpperCase().padStart(4,'0').slice(-4);
+const pad2=n=>String(n).padStart(2,'0'),dstr=d=>{d=d||new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())},ydstr=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+function load(){let g=null;try{g=JSON.parse(localStorage.getItem(ekey())||'null')}catch(e){}const d=defG();if(!g||typeof g!=='object')return d;if((g.v||1)<2){const n=defG();g.ap=Object.assign({},g.ap||{},n.ap);g.worn=n.worn;g.v=2;try{localStorage.setItem(ekey(),JSON.stringify(g))}catch(e){}}
+ g.ap=Object.assign(d.ap,g.ap||{});{const m={round:'anime',almond:'disney',star:'sparkle'};if(m[g.ap.eyes])g.ap.eyes=m[g.ap.eyes];if(!A.EYES[g.ap.eyes])g.ap.eyes='anime';if(!A.MOUTHS[g.ap.mouth])g.ap.mouth='smile';if(!A.EMOS[g.ap.emo])g.ap.emo='neutral';if(!A.FACE[g.ap.face])g.ap.face='round';if(!A.NOSES[g.ap.nose])g.ap.nose='dot';if(!A.BROWS[g.ap.brow])g.ap.brow='soft'}g.worn=Object.assign(d.worn,g.worn||{});g.worn.acc=g.worn.acc||{};g.own=g.own||{};g.col=g.col||{};g.daily=Object.assign({d:'',p:{},c:{},rd:[]},g.daily||{});g.ci=Object.assign({last:'',n:0},g.ci||{});g.ref=Object.assign({code:'',used:[],from:'',fid:''},g.ref||{});if(!Array.isArray(g.ref.used))g.ref.used=[];g.coins=Math.max(0,+g.coins||0);g.earned=+g.earned||0;g.name=String(g.name||'').slice(0,16);
+ const w=g.worn;if(!A.HAIR[w.hair])w.hair='short';if(!A.TOPS[w.top])w.top='tee';if(!A.BOTS[w.bot])w.bot='shorts';if(!A.SHOES[w.shoes])w.shoes='sneakers';if(w.hat&&!A.HATS[w.hat])w.hat='';if(!A.BGS[w.bg])w.bg='room';
+ for(const s in w.acc)if(!A.ACC[w.acc[s]])delete w.acc[s];if(!A.HAIRC.some(h=>h.id===g.ap.hairC))g.ap.hairC='brown';if(!g.ref.code){g.ref.code=rcode();try{localStorage.setItem(ekey(),JSON.stringify(g))}catch(e){}}return g}
+function save(g){try{localStorage.setItem(ekey(),JSON.stringify(g));localStorage.setItem(K('woi_upd'),String(Date.now()))}catch(e){}try{cloudPush()}catch(e){}}
+const owned=(g,cat,id)=>{const it=item(cat,id);return !!it&&((it.p===0&&!it.dm)||!!g.own[cat+':'+id])};
+const worn=(g,cat,id)=>cat==='hairC'?g.ap.hairC===id:cat==='acc'?g.worn.acc[A.ACC[id].slot]===id:g.worn[cat]===id;
+function equip(g,cat,id){if(cat==='hairC')g.ap.hairC=id;else if(cat==='acc')g.worn.acc[A.ACC[id].slot]=id;else g.worn[cat]=id}
+function unequip(g,cat,id){if(cat==='hat')g.worn.hat='';else if(cat==='acc')delete g.worn.acc[A.ACC[id].slot]}

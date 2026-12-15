@@ -1,0 +1,16 @@
+{
+  "name": "woi",
+  "private": true,
+  "type": "module",
+  "description": "WOI — геометрия үйрену сайты. Бастапқы код src/ қалтасында, index.html жиналады.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node scripts/test.mjs",
+    "files": "node scripts/files-map.mjs",
+    "test:worker": "node worker/test/v8.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}

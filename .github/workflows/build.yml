@@ -1,0 +1,55 @@
+# src/ өзгергенде index.html-ді жинап, тесттен өткізіп, main-ге өзі коммиттейді.
+# GitHub Pages сол коммитті көріп, сайтты жаңартады. Тест өтпесе — ештеңе коммиттелмейді, сайт өзгермейді.
+# Pull request-те: тек жинап, тексереді (ештеңе коммиттемейді).
+name: Build site from src
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "scripts/**", "index.html", "assets/**", "package.json", "worker/**"]
+  pull_request:
+    paths: ["src/**", "scripts/**", "index.html", "assets/**", "package.json", "worker/**"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Guard — index.html қолмен өзгертілген бе (src/-сіз)?
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: |
+          changed=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}")
+          echo "$changed"
+          if echo "$changed" | grep -qE '^(index\.html|assets/)' && ! echo "$changed" | grep -qE '^(src/|scripts/)'; then
+            if ! node scripts/build.mjs --check; then
+              echo "::error::index.html қолмен өзгертілген. Ол src/ қалтасынан жиналады — өзгерісті src/ ішіндегі файлға енгізіңіз (FILES.md қараңыз)."
+              exit 1
+            fi
+          fi
+      - name: Install test tools
+        run: npm install --no-audit --no-fund
+      - name: Build
+        run: node scripts/build.mjs
+      - name: Tests
+        run: node scripts/test.mjs
+      - name: Worker tests (v6 деректері v8-де сақталады)
+        run: node worker/test/v8.test.mjs
+      - name: Commit built index.html
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$(git status --porcelain -- index.html assets)" ]; then echo "index.html жаңа — коммит керек емес."; exit 0; fi
+          git config user.name "woi-build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets
+          git commit -m "build: index.html, assets/ — src/ қалтасынан жиналды"
+          git push
