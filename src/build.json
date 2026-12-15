@@ -234,7 +234,8 @@
       "js/17-teoriyanyn-oryssha-agylshynsha.js"
     ],
     "18-mentra-shell": [
-      "js/18-mentra-shell.js"
+      "js/18-mentra-shell.js",
+      "js/19-eski-betterdi-jasyru.js"
     ]
   }
 }
