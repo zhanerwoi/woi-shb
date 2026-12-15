@@ -110,17 +110,45 @@
 <nav>
   <div class="navrow">
     <span class="brand">WOI</span>
-    <button class="navbtn" data-sec="home">Басты бет</button>
-    <button class="navbtn" data-sec="topics">Тақырыптар</button>
-    <button class="navbtn" data-sec="bank">Жаттығу</button>
-    <button class="navbtn" data-sec="progress">Прогресс</button>
-    <button class="navbtn" data-sec="wardrobe">Гардероб</button>
-    <button class="navbtn" data-sec="contact">Байланыс</button>
+    <span class="wsbHd" data-for="s">Негізгі</span>
+    <button class="navbtn" data-for="s" data-sec="home">Басты бет</button>
+    <button class="navbtn" data-for="s" data-sec="topics">Тақырыптар</button>
+    <button class="navbtn" data-for="s" data-sec="bank">Жаттығу</button>
+    <span class="wsbHd" data-for="s">Нәтижелер</span>
+    <button class="navbtn" data-for="s" data-sec="progress">Прогресс</button>
+    <button class="navbtn" data-for="s" data-sec="wardrobe">Гардероб</button>
+    <span class="wsbHd" data-for="s">Аккаунт</span>
+    <button class="navbtn" data-for="s" data-sec="me" data-ic="user">Профиль</button>
+    <button class="navbtn" data-for="s" data-sec="contact">Байланыс</button>
+    <span class="wsbHd" data-for="t">Негізгі</span>
+    <button class="navbtn" data-for="t" data-sec="tch" data-tv="dash" data-ic="home" data-label="Басқару тақтасы">Басқару тақтасы</button>
+    <button class="navbtn" data-for="t" data-sec="tch" data-tv="classes" data-ic="classes" data-label="Сыныптарым">Сыныптарым</button>
+    <button class="navbtn" data-for="t" data-sec="tch" data-tv="students" data-ic="students" data-label="Оқушыларым">Оқушыларым</button>
+    <span class="wsbHd" data-for="t">Материалдар</span>
+    <button class="navbtn" data-for="t" data-sec="topics" data-label="Тақырыптар">Тақырыптар</button>
+    <button class="navbtn" data-for="t" data-sec="bank" data-label="Есептер">Есептер</button>
+    <span class="wsbHd" data-for="t">Аналитика</span>
+    <button class="navbtn" data-for="t" data-sec="tch" data-tv="journal" data-ic="progress" data-label="Есептер журналы">Есептер журналы</button>
+    <span class="wsbHd" data-for="t">Аккаунт</span>
+    <button class="navbtn" data-for="t" data-sec="tch" data-tv="profile" data-ic="user" data-label="Профиль">Профиль</button>
+    <button class="navbtn" data-for="t" data-sec="contact">Байланыс</button>
+    <span class="wsbHd" data-for="a">Негізгі</span>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="adash" data-ic="home" data-label="Шолу">Шолу</button>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="teachers" data-ic="user" data-label="Мұғалімдер">Мұғалімдер</button>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="classes" data-ic="classes" data-label="Сыныптар">Сыныптар</button>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="astudents" data-ic="students" data-label="Оқушылар">Оқушылар</button>
+    <span class="wsbHd" data-for="a">Материалдар</span>
+    <button class="navbtn" data-for="a" data-sec="topics" data-label="Тақырыптар">Тақырыптар</button>
+    <button class="navbtn" data-for="a" data-sec="bank" data-label="Есептер">Есептер</button>
+    <span class="wsbHd" data-for="a">Аналитика</span>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="journal" data-ic="progress" data-label="Есептер журналы">Есептер журналы</button>
+    <span class="wsbHd" data-for="a">Аккаунт</span>
+    <button class="navbtn" data-for="a" data-sec="tch" data-tv="profile" data-ic="user" data-label="Профиль">Профиль</button>
+    <button class="navbtn" data-for="a" data-sec="contact">Байланыс</button>
     <span class="navspacer"></span>
     <button class="coinpill" id="coinPill" type="button" title="Гардероб: WOI-coin және персонаж" aria-label="Гардероб"><span class="cpAv" id="cpAv"></span><b id="cpN">0</b><svg class="woic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#ffc531" stroke="#b9801a" stroke-width="1.5"/><circle cx="12" cy="12" r="7.8" fill="none" stroke="#e39b1f" stroke-width="1"/><path d="M7.6 8.6 L9.6 15.4 L12 10.8 L14.4 15.4 L16.4 8.6" fill="none" stroke="#8a5a00" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <span class="streakpill" id="streakPill">0</span>
     <button class="btn ghost" id="profBtn" style="padding:6px 12px" onclick="profOpen()">Кіру</button>
-    <button class="btn ghost" id="tchBtn" style="padding:6px 12px;display:none" onclick="tchOpen()">Мұғалім</button>
     <button class="iconbtn" id="lessonBtn" title="Сабақ режимі">🎓</button>
     <button class="iconbtn" id="sfxBtn" title="Дыбыс">🔊</button><button class="iconbtn" id="palBtn" title="Түс палитрасы" aria-label="Түс палитрасы">🎨</button>
   </div>
@@ -144,11 +172,13 @@
 <!-- WARDROBE -->
 @@INCLUDE pages/wardrobe.html@@
 
+<!-- ПРОФИЛЬ (кіру) және МҰҒАЛІМ КАБИНЕТІ -->
+@@INCLUDE pages/me.html@@
+@@INCLUDE pages/teacher.html@@
+
 <div id="lessonBar"><b id="tmr" style="font-size:22px">05:00</b><button class="btn ghost" style="padding:6px 12px" id="tmrBtn" onclick="tmrToggle()">▶</button><button class="btn ghost" style="padding:6px 12px" onclick="tmrSet()">⏱</button><button class="btn ghost" style="padding:6px 12px" onclick="rndTask()">Есеп</button>
 <span>A: <b id="sa">0</b> <button class="iconbtn" onclick="sc('a',1)">+</button> <button class="iconbtn" onclick="sc('a',-1)">−</button></span><span>B: <b id="sb">0</b> <button class="iconbtn" onclick="sc('b',1)">+</button> <button class="iconbtn" onclick="sc('b',-1)">−</button></span></div>
-<div class="modal" id="profModal" onclick="if(event.target===this)profClose()"><div class="mbox" id="profBody"></div></div>
 <style>@@INCLUDE styles/03-tchbody.css@@</style>
-<div class="modal" id="tchModal" onclick="if(event.target===this)tchClose()"><div class="mbox" id="tchBody" style="max-width:860px"></div></div>
 <footer>WOI — Геометрия · Байланыс: +7 707 715 8770 · zhanerwoi@gmail.com</footer>
 
 <script>@@BUNDLE 01-core@@</script>

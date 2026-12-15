@@ -21,5 +21,5 @@ function renderProgress(){
   rec.textContent = !enough ? 'Прогресс тек орташа және қиын есептер бойынша есептеледі. Әр тақырыпта кемінде 5 осындай есеп орындалғанда пайыз көрінеді.' : (worst && worstRate>0.3 ? 'Көбірек жаттығу қажет: '+TOPIC_LABEL[worst] : (allGood ? 'Барлық тақырыптар бойынша орташа және қиын есептердің нәтижесі 80%-дан жоғары.' : 'Кейбір тақырыптар бойынша деректер әлі аз: әр тақырыпта 5 орташа не қиын есеп орында.'));
   renderCharts();renderBadges();renderErr();
 }
-tpHome();profRender();cloudInit();authCheck();try{if(!PROFILE&&!localStorage.getItem('woi_asked')){localStorage.setItem('woi_asked','1');setTimeout(profOpen,900)}}catch(e){}
+tpHome();profRender();cloudInit();authCheck();try{if(!PROFILE&&!(typeof TCH!=='undefined'&&TCH)&&!localStorage.getItem('woi_asked')){localStorage.setItem('woi_asked','1');setTimeout(profOpen,900)}}catch(e){}
 renderProgress();
