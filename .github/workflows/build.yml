@@ -5,9 +5,9 @@ name: Build site from src
 on:
   push:
     branches: [main]
-    paths: ["src/**", "scripts/**", "index.html", "assets/**", "package.json"]
+    paths: ["src/**", "scripts/**", "index.html", "assets/**", "package.json", "worker/**"]
   pull_request:
-    paths: ["src/**", "scripts/**", "index.html", "assets/**", "package.json"]
+    paths: ["src/**", "scripts/**", "index.html", "assets/**", "package.json", "worker/**"]
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -42,6 +42,8 @@ jobs:
         run: node scripts/build.mjs
       - name: Tests
         run: node scripts/test.mjs
+      - name: Worker tests (v6 деректері v8-де сақталады)
+        run: node worker/test/v8.test.mjs
       - name: Commit built index.html
         if: github.event_name != 'pull_request'
         run: |
